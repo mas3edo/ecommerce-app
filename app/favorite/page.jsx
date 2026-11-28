@@ -20,7 +20,7 @@ const StarRating = ({ rating, count }) => {
                     />
                 ))}
             </div>
-            <span className="text-xs text-[#64748B] font-medium">({count || '0'} reviews)</span>
+            <span className="text-xs text-[#8A7B60] font-medium">({count || '0'} reviews)</span>
         </div>
     );
 };
@@ -39,21 +39,21 @@ export default function FavoritePage() {
     }, []);
 
     if (!mounted) {
-        return <div className="min-h-screen bg-white dark:bg-[#0f151c] flex items-center justify-center"><div className="w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin"></div></div>;
+        return <div className="min-h-screen bg-white dark:bg-[#221C12] flex items-center justify-center"><div className="w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin"></div></div>;
     }
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#0f151c] py-12 font-['public-sans',sans-serif]">
+        <div className="min-h-screen bg-white dark:bg-[#221C12] py-12 font-['Inter',sans-serif]">
             <div className="max-w-7xl mx-auto px-6">
-                <Link href="/Home" className="inline-flex items-center gap-2 text-gray-500 dark:text-[#7C94B0] hover:text-emerald-400 font-semibold mb-6 transition-colors">
+                <Link href="/Home" className="inline-flex items-center gap-2 text-gray-500 dark:text-[#8A7B60] hover:text-emerald-400 font-semibold mb-6 transition-colors">
                     <ArrowLeft size={18} />
                     Back to Shop
                 </Link>
 
                 <div className="flex items-center justify-between mb-8">
                     <div>
-                        <h1 className="text-3xl font-bold text-[#0F172A] tracking-tight mb-2">Your Wishlist</h1>
-                        <p className="text-[#64748B] text-base">You have {favorites.length} saved {favorites.length === 1 ? 'item' : 'items'}</p>
+                        <h1 className="text-3xl font-bold text-[#2A2118] tracking-tight mb-2">Your Wishlist</h1>
+                        <p className="text-[#8A7B60] text-base">You have {favorites.length} saved {favorites.length === 1 ? 'item' : 'items'}</p>
                     </div>
                     {favorites.length > 0 && (
                         <button 
@@ -67,13 +67,13 @@ export default function FavoritePage() {
                 </div>
 
                 {favorites.length === 0 ? (
-                    <div className="bg-white dark:bg-[#0B0F15] rounded-2xl p-12 text-center border border-gray-200 dark:border-white/5 shadow-sm flex flex-col items-center justify-center min-h-[400px]">
+                    <div className="bg-white dark:bg-[#1B1710] rounded-2xl p-12 text-center border border-gray-200 dark:border-white/5 shadow-sm flex flex-col items-center justify-center min-h-[400px]">
                         <div className="w-20 h-20 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mb-6">
                             <Heart size={32} strokeWidth={2} fill="currentColor" />
                         </div>
                         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">Your wishlist is empty</h2>
-                        <p className="text-gray-500 dark:text-[#7C94B0] mb-8 max-w-md mx-auto">Found something you like? Tap the heart icon on any product to save it here for later.</p>
-                        <Link href="/Home" className="px-8 py-3.5 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-[#1e293b] transition-colors shadow-lg">
+                        <p className="text-gray-500 dark:text-[#8A7B60] mb-8 max-w-md mx-auto">Found something you like? Tap the heart icon on any product to save it here for later.</p>
+                        <Link href="/Home" className="px-8 py-3.5 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-[#1e293b] transition-colors shadow-lg">
                             Explore Products
                         </Link>
                     </div>
@@ -87,9 +87,9 @@ export default function FavoritePage() {
                                 <Link
                                     href={`/product/${product.id}`}
                                     key={product.id}
-                                    className="group flex flex-col bg-white dark:bg-[#0B0F15] rounded-2xl border border-gray-200 dark:border-white/5 p-4 transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-red-100 relative cursor-pointer block"
+                                    className="group flex flex-col bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 p-4 transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-red-100 relative cursor-pointer block"
                                 >
-                                    <div className="relative w-full aspect-square bg-white dark:bg-[#0f151c] rounded-xl mb-5 overflow-hidden flex items-center justify-center mix-blend-multiply">
+                                    <div className="relative w-full aspect-square bg-white dark:bg-[#221C12] rounded-xl mb-5 overflow-hidden flex items-center justify-center mix-blend-multiply">
                                         {(product.isHotDeal || product.originalPrice) && (
                                             <div className="absolute top-3 left-3 z-10 bg-[#f97316] text-gray-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm tracking-wide">
                                                 HOT DEAL
@@ -98,7 +98,7 @@ export default function FavoritePage() {
 
                                         <button 
                                             onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(product); }}
-                                            className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full shadow-sm flex items-center justify-center transition-all bg-red-500/10 text-red-500 hover:bg-white dark:bg-[#0B0F15] hover:text-gray-500 dark:text-[#7C94B0] group/fav"
+                                            className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full shadow-sm flex items-center justify-center transition-all bg-red-500/10 text-red-500 hover:bg-white dark:bg-[#1B1710] hover:text-gray-500 dark:text-[#8A7B60] group/fav"
                                             title="Remove from favorites"
                                         >
                                             <Heart size={16} strokeWidth={2} fill={isFavorite ? "currentColor" : "none"} className="group-hover/fav:fill-none" />
@@ -114,17 +114,17 @@ export default function FavoritePage() {
                                     <div className="flex flex-col flex-grow">
                                         <StarRating rating={product.rating} count={product.reviews} />
 
-                                        <h3 className="text-[#0F172A] font-bold text-[17px] mb-1.5 leading-tight truncate">
+                                        <h3 className="text-[#2A2118] font-bold text-[17px] mb-1.5 leading-tight truncate">
                                             {product.title || product.name}
                                         </h3>
 
-                                        <p className="text-[#64748B] text-sm leading-relaxed line-clamp-2 mb-6">
+                                        <p className="text-[#8A7B60] text-sm leading-relaxed line-clamp-2 mb-6">
                                             {product.description || "Premium high-quality gadget"}
                                         </p>
 
                                         <div className="flex flex-col mt-auto gap-4">
                                             <div className="flex items-baseline gap-2">
-                                                <span className="text-xl font-extrabold text-[#10B981]">
+                                                <span className="text-xl font-extrabold text-[#C2571B]">
                                                     ${Number(product.price).toFixed(2)}
                                                 </span>
                                                 {(product.originalPrice || product.original_price) && (
@@ -136,7 +136,7 @@ export default function FavoritePage() {
 
                                             <button 
                                                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
-                                                className={`w-full py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-sm shadow-md transition-all duration-200 active:translate-y-0.5 ${inCart ? 'bg-emerald-100 text-[#10B981] border border-emerald-200 hover:bg-emerald-200 cursor-default' : 'bg-[#0f172a] text-gray-900 dark:text-white hover:bg-[#1e293b] hover:shadow-lg'}`}
+                                                className={`w-full py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-sm shadow-md transition-all duration-200 active:translate-y-0.5 ${inCart ? 'bg-emerald-100 text-[#C2571B] border border-emerald-200 hover:bg-emerald-200 cursor-default' : 'bg-[#2A2118] text-gray-900 dark:text-white hover:bg-[#1e293b] hover:shadow-lg'}`}
                                             >
                                                 {inCart ? (
                                                     <>Added to Cart <ShoppingCart size={16} fill="currentColor" /></>

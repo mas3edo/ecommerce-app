@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Sparkles, ArrowRight, Filter, ShoppingCart, Eye } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { supabase } from '../../lib/data';
+import { fetchProducts } from '../../lib/data';
 
 export default function NewArrivals() {
     const [products, setProducts] = useState([]);
@@ -11,13 +11,11 @@ export default function NewArrivals() {
     useEffect(() => {
         const fetchNewArrivals = async () => {
             setLoading(true);
-            const { data, error } = await supabase
-                .from('products')
-                .select('*')
-                .order('id', { ascending: false }) // Assuming higher ID means newer
-                .limit(6);
-
-            if (!error && data) {
+            const data = [...(await fetchProducts())]
+                .sort((a, b) => b.id - a.id)
+                .slice(0, 6); // newest first
+            const error = null;
+            if (data) {
                 setProducts(data.map(p => ({
                     ...p,
                     name: p.title || p.name || "Unknown Product",
@@ -33,18 +31,18 @@ export default function NewArrivals() {
     }, []);
 
     return (
-        <div className="bg-white dark:bg-[#0B0F15] font-['public-sans',sans-serif]">
+        <div className="bg-white dark:bg-[#1B1710] font-['Inter',sans-serif]">
             {/* Header Section */}
-            <section className="bg-white dark:bg-[#0f151c] border-b border-gray-200 dark:border-white/10 py-16 px-6">
+            <section className="bg-white dark:bg-[#221C12] border-b border-gray-200 dark:border-white/10 py-16 px-6">
                 <div className="max-w-7xl mx-auto">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                         <div className="max-w-2xl">
                             <div className="inline-flex items-center gap-2 text-emerald-600 font-bold text-sm mb-4">
                                 <Sparkles size={16} /> JUST LANDED
                             </div>
-                            <h1 className="text-4xl md:text-5xl font-black text-[#0F172A] mb-6 leading-tight uppercase tracking-tight">
+                            <h1 className="text-4xl md:text-5xl font-black text-[#2A2118] mb-6 leading-tight uppercase tracking-tight">
                                 New Arrivals <br />
-                                <span className="text-gray-500 dark:text-[#7C94B0]">Autumn 2026</span>
+                                <span className="text-gray-500 dark:text-[#8A7B60]">Autumn 2026</span>
                             </h1>
                             <p className="text-slate-500 text-lg leading-relaxed">
                                 Explore our latest collection of cutting-edge technology. From the newest foldable phones to next-gen computing, be the first to own the future.
@@ -54,7 +52,7 @@ export default function NewArrivals() {
                             <button className="flex items-center gap-2 px-5 py-3 border border-gray-200 dark:border-white/10 rounded-xl font-bold text-sm hover:bg-gray-100 transition-colors">
                                 <Filter size={18} /> Filter
                             </button>
-                            <div className="text-sm font-bold text-gray-500 dark:text-[#7C94B0]">
+                            <div className="text-sm font-bold text-gray-500 dark:text-[#8A7B60]">
                                 {products.length}+ Products Found
                             </div>
                         </div>
@@ -72,7 +70,7 @@ export default function NewArrivals() {
                     ) : (
                         products.map((p) => (
                             <div key={p.id} className="group flex flex-col">
-                                <div className="aspect-[4/5] bg-white dark:bg-[#0f151c] rounded-[32px] overflow-hidden relative mb-6 border border-gray-200 dark:border-white/5 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                                <div className="aspect-[4/5] bg-white dark:bg-[#221C12] rounded-[32px] overflow-hidden relative mb-6 border border-gray-200 dark:border-white/5 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
                                     <img
                                         src={p.image}
                                         alt={p.name}
@@ -81,20 +79,20 @@ export default function NewArrivals() {
 
                                     {/* Overlay Badges */}
                                     <div className="absolute top-6 left-6 flex flex-col gap-2">
-                                        <span className="bg-white dark:bg-[#0B0F15] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
+                                        <span className="bg-white dark:bg-[#1B1710] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">
                                             {p.tag}
                                         </span>
-                                        <span className="bg-[#0F172A] text-gray-900 dark:text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <span className="bg-[#2A2118] text-gray-900 dark:text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
                                             {p.category}
                                         </span>
                                     </div>
 
                                     {/* Action Buttons */}
                                     <div className="absolute bottom-6 left-6 right-6 flex items-center gap-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                                        <button className="flex-1 h-12 bg-white dark:bg-[#0B0F15] text-[#0F172A] font-bold rounded-2xl flex items-center justify-center gap-2 shadow-xl hover:bg-white dark:bg-[#0f151c]">
+                                        <button className="flex-1 h-12 bg-white dark:bg-[#1B1710] text-[#2A2118] font-bold rounded-2xl flex items-center justify-center gap-2 shadow-xl hover:bg-white dark:bg-[#221C12]">
                                             <ShoppingCart size={18} /> Add to Cart
                                         </button>
-                                        <Link href={`/product/${p.id}`} className="w-12 h-12 bg-[#0F172A] text-gray-900 dark:text-white rounded-2xl flex items-center justify-center shadow-xl hover:bg-slate-800">
+                                        <Link href={`/product/${p.id}`} className="w-12 h-12 bg-[#2A2118] text-gray-900 dark:text-white rounded-2xl flex items-center justify-center shadow-xl hover:bg-slate-800">
                                             <Eye size={18} />
                                         </Link>
                                     </div>
@@ -106,7 +104,7 @@ export default function NewArrivals() {
                                         <span className="text-xl font-black text-emerald-600">${p.price}</span>
                                     </div>
                                     <p className="text-slate-400 text-sm mb-6 line-clamp-2">Experience the next generation of {p.category.toLowerCase()} with premium features and sleek design.</p>
-                                    <Link href={`/product/${p.id}`} className="inline-flex items-center gap-2 text-sm font-black text-[#0F172A] hover:gap-4 transition-all uppercase tracking-widest">
+                                    <Link href={`/product/${p.id}`} className="inline-flex items-center gap-2 text-sm font-black text-[#2A2118] hover:gap-4 transition-all uppercase tracking-widest">
                                         View Details <ArrowRight size={16} />
                                     </Link>
                                 </div>
@@ -116,7 +114,7 @@ export default function NewArrivals() {
                 </div>
 
                 <div className="mt-20 flex justify-center">
-                    <button className="px-12 py-5 border-2 border-[#0F172A] text-[#0F172A] font-black rounded-2xl hover:bg-[#0F172A] hover:text-gray-900 dark:text-white transition-all uppercase tracking-widest">
+                    <button className="px-12 py-5 border-2 border-[#2A2118] text-[#2A2118] font-black rounded-2xl hover:bg-[#2A2118] hover:text-gray-900 dark:text-white transition-all uppercase tracking-widest">
                         Load More Products
                     </button>
                 </div>
@@ -133,9 +131,9 @@ export default function NewArrivals() {
                             <input
                                 type="email"
                                 placeholder="Enter your email"
-                                className="flex-1 h-16 px-8 rounded-2xl bg-white dark:bg-[#0B0F15] border-0 focus:ring-4 focus:ring-white/20 outline-none font-bold placeholder:text-gray-500 dark:text-[#7C94B0]"
+                                className="flex-1 h-16 px-8 rounded-2xl bg-white dark:bg-[#1B1710] border-0 focus:ring-4 focus:ring-white/20 outline-none font-bold placeholder:text-gray-500 dark:text-[#8A7B60]"
                             />
-                            <button className="h-16 px-10 bg-[#0F172A] text-gray-900 dark:text-white font-black rounded-2xl hover:bg-slate-800 transition-all shadow-xl shadow-black/20">
+                            <button className="h-16 px-10 bg-[#2A2118] text-gray-900 dark:text-white font-black rounded-2xl hover:bg-slate-800 transition-all shadow-xl shadow-black/20">
                                 SUBSCRIBE
                             </button>
                         </form>

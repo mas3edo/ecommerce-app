@@ -50,7 +50,7 @@ export default function CheckoutPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#0f151c] flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-[#221C12] flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -161,7 +161,7 @@ export default function CheckoutPage() {
 
   if (cart.length === 0 && step !== 3) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#0f151c] flex flex-col items-center justify-center gap-6 p-6">
+      <div className="min-h-screen bg-white dark:bg-[#221C12] flex flex-col items-center justify-center gap-6 p-6">
         <div className="w-20 h-20 bg-emerald-50 text-emerald-400 rounded-full flex items-center justify-center">
           <ShoppingCart size={36} />
         </div>
@@ -174,11 +174,11 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0f151c] font-['public-sans',sans-serif]">
+    <div className="min-h-screen bg-white dark:bg-[#221C12] font-['Inter',sans-serif]">
       {/* Header */}
-      <div className="bg-white dark:bg-[#0B0F15] border-b border-gray-200 dark:border-white/10 py-4 px-6">
+      <div className="bg-white dark:bg-[#1B1710] border-b border-gray-200 dark:border-white/10 py-4 px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link href="/cart" className="flex items-center gap-2 text-gray-500 dark:text-[#7C94B0] hover:text-emerald-400 font-medium transition-colors">
+          <Link href="/cart" className="flex items-center gap-2 text-gray-500 dark:text-[#8A7B60] hover:text-emerald-400 font-medium transition-colors">
             <ArrowLeft size={18} /> Back to Cart
           </Link>
           <div className="flex items-center gap-2">
@@ -193,19 +193,19 @@ export default function CheckoutPage() {
 
       {/* Stepper */}
       {step < 3 && (
-        <div className="bg-white dark:bg-[#0B0F15] border-b border-gray-200 dark:border-white/5 py-5">
+        <div className="bg-white dark:bg-[#1B1710] border-b border-gray-200 dark:border-white/5 py-5">
           <div className="max-w-2xl mx-auto px-6">
             <div className="flex items-center justify-between relative">
               {STEPS.slice(0, 3).map((s, i) => (
                 <div key={s} className="flex flex-col items-center flex-1 relative z-10">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all ${
                     step > i ? "bg-emerald-500 border-emerald-400 text-gray-900 dark:text-white" :
-                    step === i ? "bg-white dark:bg-[#0B0F15] border-emerald-400 text-emerald-400" :
-                    "bg-white dark:bg-[#0B0F15] border-gray-300 text-gray-500 dark:text-[#7C94B0]"
+                    step === i ? "bg-white dark:bg-[#1B1710] border-emerald-400 text-emerald-400" :
+                    "bg-white dark:bg-[#1B1710] border-gray-300 text-gray-500 dark:text-[#8A7B60]"
                   }`}>
                     {step > i ? <CheckCircle size={16} /> : i + 1}
                   </div>
-                  <span className={`text-xs mt-2 font-semibold hidden sm:block ${step >= i ? "text-emerald-400" : "text-gray-500 dark:text-[#7C94B0]"}`}>{s}</span>
+                  <span className={`text-xs mt-2 font-semibold hidden sm:block ${step >= i ? "text-emerald-400" : "text-gray-500 dark:text-[#8A7B60]"}`}>{s}</span>
                 </div>
               ))}
               <div className="absolute top-4 left-0 right-0 h-0.5 bg-gray-200 -z-0">
@@ -222,15 +222,15 @@ export default function CheckoutPage() {
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="flex-1">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Review Your Order</h2>
-              <div className="bg-white dark:bg-[#0B0F15] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
+              <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
                 {cart.map((item, idx) => (
                   <div key={item.id} className={`flex items-center gap-4 p-5 ${idx !== cart.length - 1 ? "border-b border-white/5" : ""}`}>
-                    <div className="w-16 h-16 bg-white dark:bg-[#0f151c] rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
+                    <div className="w-16 h-16 bg-white dark:bg-[#221C12] rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
                       <img src={item.image || item.image_url} alt={item.title || item.name} className="w-full h-full object-contain mix-blend-darken" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-gray-900 dark:text-white truncate">{item.title || item.name}</p>
-                      <p className="text-sm text-gray-500 dark:text-[#7C94B0]">Qty: {item.quantity || 1}</p>
+                      <p className="text-sm text-gray-500 dark:text-[#8A7B60]">Qty: {item.quantity || 1}</p>
                     </div>
                     <span className="font-extrabold text-emerald-400 shrink-0">
                       ${((item.price || 0) * (item.quantity || 1)).toFixed(2)}
@@ -245,7 +245,7 @@ export default function CheckoutPage() {
               <OrderSummary subtotal={subtotal} shipping={shipping} tax={tax} total={total}>
                 <button
                   onClick={() => setStep(1)}
-                  className="w-full py-4 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-[#1e293b] transition-all group mt-4"
+                  className="w-full py-4 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-[#1e293b] transition-all group mt-4"
                 >
                   Proceed to Shipping <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </button>
@@ -259,11 +259,11 @@ export default function CheckoutPage() {
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="flex-1">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Shipping Information</h2>
-              <div className="bg-white dark:bg-[#0B0F15] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 space-y-5">
+              <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 space-y-5">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">Full Name</label>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">Full Name</label>
                   <div className="relative">
-                    <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#7C94B0]" />
+                    <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#8A7B60]" />
                     <input
                       type="text" name="name" value={form.name} onChange={handleFieldChange(setForm)}
                       placeholder="e.g. Ahmed Mohamed"
@@ -272,9 +272,9 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">Street Address</label>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">Street Address</label>
                   <div className="relative">
-                    <MapPin size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#7C94B0]" />
+                    <MapPin size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#8A7B60]" />
                     <input
                       type="text" name="address" value={form.address} onChange={handleFieldChange(setForm)}
                       placeholder="e.g. 12 Tahrir Square, Cairo"
@@ -283,7 +283,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">City</label>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">City</label>
                   <input
                     type="text" name="city" value={form.city} onChange={handleFieldChange(setForm)}
                     placeholder="e.g. Cairo"
@@ -291,9 +291,9 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">Phone Number</label>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">Phone Number</label>
                   <div className="relative">
-                    <Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#7C94B0]" />
+                    <Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#8A7B60]" />
                     <input
                       type="tel" name="phone" value={form.phone} onChange={handleFieldChange(setForm)}
                       placeholder="e.g. +20 100 000 0000"
@@ -309,7 +309,7 @@ export default function CheckoutPage() {
                 <button
                   onClick={() => { if (form.name && form.address && form.city && form.phone) setStep(2); }}
                   disabled={!form.name || !form.address || !form.city || !form.phone}
-                  className="w-full py-4 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-[#1e293b] transition-all group mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-4 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-[#1e293b] transition-all group mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Continue to Payment <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </button>
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
               {/* Fake Credit Card UI */}
               <div className="mb-6">
                 <div className="relative w-full max-w-sm h-44 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 text-gray-900 dark:text-white p-6 shadow-2xl overflow-hidden mb-5">
-                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white dark:bg-[#0B0F15]/10" />
+                  <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white dark:bg-[#1B1710]/10" />
                   <div className="absolute top-4 right-10 w-10 h-10 rounded-full bg-emerald-500/40" />
                   <p className="text-xs font-semibold text-white/60 mb-1">Card Number</p>
                   <p className="text-lg font-mono tracking-[0.2em] mb-4">
@@ -349,11 +349,11 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#0B0F15] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 space-y-5">
+              <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 space-y-5">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">Card Number</label>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">Card Number</label>
                   <div className="relative">
-                    <CreditCard size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#7C94B0]" />
+                    <CreditCard size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#8A7B60]" />
                     <input
                       type="text" placeholder="1234 5678 9012 3456"
                       value={card.number}
@@ -364,7 +364,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">Expiry Date</label>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">Expiry Date</label>
                     <input
                       type="text" placeholder="MM/YY"
                       value={card.expiry}
@@ -373,7 +373,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">CVV</label>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">CVV</label>
                     <input
                       type="text" placeholder="•••"
                       value={card.cvv}
@@ -384,7 +384,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] mb-2">Name on Card</label>
+                  <label className="block text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] mb-2">Name on Card</label>
                   <input
                     type="text" placeholder="e.g. AHMED MOHAMED"
                     value={card.name}
@@ -408,7 +408,7 @@ export default function CheckoutPage() {
                     <><Shield size={18} /> Place Order — ${total.toFixed(2)}</>
                   )}
                 </button>
-                <p className="text-xs text-center text-gray-500 dark:text-[#7C94B0] mt-3">🔒 Secured & Encrypted (Demo)</p>
+                <p className="text-xs text-center text-gray-500 dark:text-[#8A7B60] mt-3">🔒 Secured & Encrypted (Demo)</p>
               </OrderSummary>
             </div>
           </div>
@@ -426,12 +426,12 @@ export default function CheckoutPage() {
               <Sparkles size={20} className="text-emerald-400" />
             </div>
             <h1 className="text-4xl font-black text-gray-900 dark:text-white mb-4 tracking-tight">Thank You! 🎉</h1>
-            <p className="text-gray-500 dark:text-[#7C94B0] text-lg mb-2 max-w-md">
+            <p className="text-gray-500 dark:text-[#8A7B60] text-lg mb-2 max-w-md">
               Your order has been placed successfully. You'll receive a confirmation shortly.
             </p>
             {orderId && (
-              <div className="bg-white dark:bg-[#0f151c] border border-gray-200 dark:border-white/10 rounded-xl px-6 py-3 mb-8 mt-2">
-                <p className="text-xs text-gray-500 dark:text-[#7C94B0] font-medium">Order ID</p>
+              <div className="bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-xl px-6 py-3 mb-8 mt-2">
+                <p className="text-xs text-gray-500 dark:text-[#8A7B60] font-medium">Order ID</p>
                 <p className="font-mono text-sm font-bold text-gray-900 dark:text-white">{orderId}</p>
               </div>
             )}
@@ -450,10 +450,10 @@ export default function CheckoutPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/profile" className="px-8 py-3 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-[#1e293b] transition-colors flex items-center gap-2">
+              <Link href="/profile" className="px-8 py-3 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-[#1e293b] transition-colors flex items-center gap-2">
                 <Package size={18} /> View My Orders
               </Link>
-              <Link href="/Home" className="px-8 py-3 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-[#DFE6EE] font-bold rounded-xl hover:bg-white dark:bg-[#0f151c] transition-colors">
+              <Link href="/Home" className="px-8 py-3 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-[#EDE5D3] font-bold rounded-xl hover:bg-white dark:bg-[#221C12] transition-colors">
                 Continue Shopping
               </Link>
             </div>
@@ -467,7 +467,7 @@ export default function CheckoutPage() {
 // Reusable Order Summary Card
 function OrderSummary({ subtotal, shipping, tax, total, children }) {
   return (
-    <div className="bg-white dark:bg-[#0B0F15] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 sticky top-24">
+    <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 sticky top-24">
       <h3 className="text-lg font-bold text-gray-900 dark:text-white border-b border-gray-200 dark:border-white/5 pb-4 mb-4">Order Summary</h3>
       <div className="space-y-3 mb-6 text-sm">
         <div className="flex justify-between text-gray-600 dark:text-[#AABDD1]">

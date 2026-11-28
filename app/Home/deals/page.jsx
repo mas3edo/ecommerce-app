@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Ticket, Timer, Zap, Percent, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { supabase } from '../../lib/data';
+import { fetchProducts } from '../../lib/data';
 
 export default function Deals() {
     const [timeLeft, setTimeLeft] = useState({ hours: 12, minutes: 45, seconds: 30 });
@@ -12,12 +12,9 @@ export default function Deals() {
     useEffect(() => {
         const fetchDeals = async () => {
             setLoading(true);
-            const { data, error } = await supabase
-                .from('products')
-                .select('*')
-                .limit(4); // Just take 4 for hot deals section
-
-            if (!error && data) {
+            const data = (await fetchProducts()).slice(0, 4); // hot deals section
+            const error = null;
+            if (data) {
                 setDeals(data.map(p => ({
                     ...p,
                     title: p.title || p.name || "Unknown Product",
@@ -43,13 +40,13 @@ export default function Deals() {
     }, []);
 
     return (
-        <div className="bg-white dark:bg-[#0f151c] pb-20 font-['public-sans',sans-serif]">
+        <div className="bg-white dark:bg-[#221C12] pb-20 font-['Inter',sans-serif]">
             {/* Hero Section */}
             <section className="bg-emerald-500 py-16 md:py-24 overflow-hidden relative">
                 <div className="max-w-7xl mx-auto px-6 relative z-10">
                     <div className="flex flex-col md:flex-row items-center gap-12">
                         <div className="flex-1 text-gray-900 dark:text-white text-center md:text-left">
-                            <div className="inline-flex items-center gap-2 bg-white dark:bg-[#0B0F15]/20 backdrop-blur-md px-4 py-1.5 rounded-full text-sm font-bold mb-6">
+                            <div className="inline-flex items-center gap-2 bg-white dark:bg-[#1B1710]/20 backdrop-blur-md px-4 py-1.5 rounded-full text-sm font-bold mb-6">
                                 <Zap size={14} fill="currentColor" /> MEGA FLASH SALE
                             </div>
                             <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight">
@@ -61,15 +58,15 @@ export default function Deals() {
                             </p>
 
                             <div className="flex flex-wrap justify-center md:justify-start gap-4">
-                                <div className="bg-white dark:bg-[#0B0F15]/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl flex flex-col items-center min-w-[100px]">
+                                <div className="bg-white dark:bg-[#1B1710]/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl flex flex-col items-center min-w-[100px]">
                                     <span className="text-3xl font-black">{timeLeft.hours.toString().padStart(2, '0')}</span>
                                     <span className="text-xs font-bold opacity-70 uppercase tracking-widest">hours</span>
                                 </div>
-                                <div className="bg-white dark:bg-[#0B0F15]/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl flex flex-col items-center min-w-[100px]">
+                                <div className="bg-white dark:bg-[#1B1710]/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl flex flex-col items-center min-w-[100px]">
                                     <span className="text-3xl font-black">{timeLeft.minutes.toString().padStart(2, '0')}</span>
                                     <span className="text-xs font-bold opacity-70 uppercase tracking-widest">mins</span>
                                 </div>
-                                <div className="bg-white dark:bg-[#0B0F15]/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl flex flex-col items-center min-w-[100px]">
+                                <div className="bg-white dark:bg-[#1B1710]/10 backdrop-blur-lg border border-white/20 p-4 rounded-2xl flex flex-col items-center min-w-[100px]">
                                     <span className="text-3xl font-black">{timeLeft.seconds.toString().padStart(2, '0')}</span>
                                     <span className="text-xs font-bold opacity-70 uppercase tracking-widest">secs</span>
                                 </div>
@@ -91,7 +88,7 @@ export default function Deals() {
             <section className="max-w-7xl mx-auto px-6 -mt-10 relative z-20">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {[
-                        { code: "TECHFLOW10", discount: "10%", desc: "On All Smartphones", color: "from-blue-600 to-indigo-700" },
+                        { code: "KAIRO10", discount: "10%", desc: "On All Smartphones", color: "from-blue-600 to-indigo-700" },
                         { code: "LAPTOP300", discount: "$300", desc: "Off Selected Laptops", color: "from-purple-600 to-pink-700" },
                         { code: "AUDIO50", discount: "50%", desc: "On Wireless Audio", color: "from-emerald-600 to-teal-700" },
                     ].map((coupon, idx) => (
@@ -102,9 +99,9 @@ export default function Deals() {
                             <div className="relative z-10">
                                 <div className="text-4xl font-black mb-2">{coupon.discount} OFF</div>
                                 <p className="opacity-80 font-medium mb-6">{coupon.desc}</p>
-                                <div className="flex items-center justify-between bg-white dark:bg-[#0B0F15]/20 backdrop-blur-md rounded-xl p-3 border border-white/30">
+                                <div className="flex items-center justify-between bg-white dark:bg-[#1B1710]/20 backdrop-blur-md rounded-xl p-3 border border-white/30">
                                     <span className="font-mono font-bold tracking-widest">{coupon.code}</span>
-                                    <button className="text-[11px] font-black uppercase tracking-tighter bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white px-3 py-1.5 rounded-lg">Copy</button>
+                                    <button className="text-[11px] font-black uppercase tracking-tighter bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white px-3 py-1.5 rounded-lg">Copy</button>
                                 </div>
                             </div>
                         </div>
@@ -116,7 +113,7 @@ export default function Deals() {
             <section className="max-w-7xl mx-auto px-6 py-20">
                 <div className="flex items-end justify-between mb-12">
                     <div>
-                        <h2 className="text-3xl font-black text-[#0F172A] mb-2 leading-none uppercase tracking-tight">Today's Hot Deals</h2>
+                        <h2 className="text-3xl font-black text-[#2A2118] mb-2 leading-none uppercase tracking-tight">Today's Hot Deals</h2>
                         <p className="text-slate-500">Pick from our curated list of daily essentials.</p>
                     </div>
                     <Link href="/Home/category/smartphones" className="flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700 transition-colors group">
@@ -127,11 +124,11 @@ export default function Deals() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     {loading ? (
                         [...Array(4)].map((_, i) => (
-                            <div key={i} className="bg-white dark:bg-[#0B0F15] rounded-3xl h-[400px] animate-pulse" />
+                            <div key={i} className="bg-white dark:bg-[#1B1710] rounded-3xl h-[400px] animate-pulse" />
                         ))
                     ) : (
                         deals.map((p, i) => (
-                            <div key={i} className="bg-white dark:bg-[#0B0F15] rounded-3xl border border-gray-200 dark:border-white/5 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
+                            <div key={i} className="bg-white dark:bg-[#1B1710] rounded-3xl border border-gray-200 dark:border-white/5 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 group">
                                 <div className="aspect-[4/3] relative overflow-hidden bg-[#f0f9ff]">
                                     <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                                     <div className="absolute top-4 left-4 bg-red-500/100 text-gray-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded uppercase">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</div>
@@ -140,8 +137,8 @@ export default function Deals() {
                                     <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 truncate">{p.title}</h3>
                                     <div className="flex items-center justify-between">
                                         <div className="flex flex-col">
-                                            <span className="text-2xl font-black text-[#0f172a]">${p.price}</span>
-                                            <span className="text-xs text-gray-500 dark:text-[#7C94B0] line-through">${p.oldPrice.toFixed(0)}</span>
+                                            <span className="text-2xl font-black text-[#2A2118]">${p.price}</span>
+                                            <span className="text-xs text-gray-500 dark:text-[#8A7B60] line-through">${p.oldPrice.toFixed(0)}</span>
                                         </div>
                                         <Link href={`/product/${p.id}`} className="w-10 h-10 rounded-xl bg-emerald-600 text-gray-900 dark:text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 transition-colors">
                                             <ShoppingBag size={18} />
@@ -156,11 +153,11 @@ export default function Deals() {
 
             {/* Membership Perk */}
             <section className="max-w-7xl mx-auto px-6 pb-20">
-                <div className="bg-[#0f172a] rounded-[40px] p-8 md:p-16 relative overflow-hidden">
+                <div className="bg-[#2A2118] rounded-[40px] p-8 md:p-16 relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/20 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
                     <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
                         <div className="flex-1 text-center md:text-left">
-                            <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6 uppercase tracking-tight">Become a TechFlow Elite</h2>
+                            <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6 uppercase tracking-tight">Become a kairo insider</h2>
                             <p className="text-slate-400 text-lg mb-10 max-w-lg leading-relaxed">
                                 Join our membership program to unlock early access to sales, free shipping, and exclusive member-only pricing.
                             </p>
@@ -175,7 +172,7 @@ export default function Deals() {
                                 { icon: <Timer size={24} />, title: "Early Access", desc: "48h before anyone" },
                                 { icon: <Zap size={24} />, title: "Flash Rewards", desc: "Exclusive monthly items" },
                             ].map((perk, i) => (
-                                <div key={i} className="bg-white dark:bg-[#0B0F15]/5 border border-white/10 p-6 rounded-[32px] hover:bg-white dark:bg-[#0B0F15]/10 transition-colors">
+                                <div key={i} className="bg-white dark:bg-[#1B1710]/5 border border-white/10 p-6 rounded-[32px] hover:bg-white dark:bg-[#1B1710]/10 transition-colors">
                                     <div className="w-12 h-12 bg-emerald-600/20 text-emerald-400 rounded-2xl flex items-center justify-center mb-4">
                                         {perk.icon}
                                     </div>

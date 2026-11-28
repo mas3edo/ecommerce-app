@@ -5,7 +5,7 @@ import { ShoppingCart, User, Search, Zap, ChevronDown, LogOut, Heart, LayoutDash
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { supabase } from "../../lib/data";
+import { supabase, searchProducts } from "../../lib/data";
 import { useStore } from "../../store/store";
 
 const categories = [
@@ -45,9 +45,10 @@ export default function Navbar() {
 
     // Fetch current user for avatar/initials
     useEffect(() => {
+        if (!supabase) return;
         supabase.auth.getUser().then(({ data }) => {
             if (data?.user) setAuthUser(data.user);
-        });
+        }).catch(() => {});
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
             setAuthUser(session?.user || null);
         });
@@ -107,15 +108,15 @@ export default function Navbar() {
                 return;
             }
             setIsSearching(true);
-            const { data, error } = await supabase
-                .from('products')
-                .select('id, name, price, image_url')
-                .or(`name.ilike.%${searchValue}%`)
-                .limit(5);
-
-            if (!error && data) {
-                setSearchResults(data);
-            }
+            const data = await searchProducts(searchValue);
+            setSearchResults(
+                (data || []).map((d) => ({
+                    id: d.id,
+                    name: d.title || d.name,
+                    price: d.price,
+                    image_url: d.image || d.image_url,
+                }))
+            );
             setIsSearching(false);
         };
 
@@ -124,7 +125,7 @@ export default function Navbar() {
     }, [searchValue]);
 
     const handleLogout = async () => {
-        await supabase.auth.signOut();
+        if (supabase) await supabase.auth.signOut();
         router.push("/");
     };
 
@@ -141,7 +142,7 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="sticky top-0 z-[100] bg-white dark:bg-[#040608]/95 backdrop-blur-xl border-b border-[rgba(139,92,246,0.15)] shadow-[0_2px_30px_rgba(0,0,0,0.6)] font-['Plus_Jakarta_Sans',sans-serif]">
+        <nav className="sticky top-0 z-[100] bg-white dark:bg-[#14100A]/95 backdrop-blur-xl border-b border-[rgba(194,87,27,0.15)] shadow-[0_2px_30px_rgba(0,0,0,0.6)] font-['Inter',sans-serif]">
             {/* Backdrop to close mobile menu when tapping outside */}
             {mobileOpen && (
                 <div
@@ -155,30 +156,30 @@ export default function Navbar() {
 
                 {/* Logo */}
                 <Link href="/Home" className="flex items-center gap-2 shrink-0 no-underline">
-                    <div className="w-9 h-9 bg-gradient-to-br from-emerald-400 to-cyan-500 rounded-xl flex items-center justify-center text-gray-900 dark:text-white shadow-[0_4px_12px_rgba(16,185,129,0.4)]">
-                        <Zap size={20} strokeWidth={2.5} />
+                    <div className="w-9 h-9 bg-[#1B1710] dark:bg-[#FFFDF7] rounded-[10px] flex items-center justify-center shadow-[0_4px_12px_rgba(194,87,27,0.35)]">
+                        <span className="font-['Space_Grotesk'] text-[#D9A441] dark:text-[#C2571B] text-xl font-bold leading-none -translate-y-px">k</span>
                     </div>
-                    <span className="text-lg font-bold text-gray-900 dark:text-white tracking-[-0.5px]">
-                        TECH<span className="brand-text">FLOW</span>
+                    <span className="font-['Space_Grotesk'] text-xl font-bold text-[#1B1710] dark:text-[#FFFDF7] tracking-[-0.5px]">
+                        kairo<span className="text-[#C2571B]">.</span>
                     </span>
                 </Link>
 
                 {/* Desktop Nav Links */}
-                <div className="hidden md:flex items-center gap-1 text-gray-800 dark:text-[#f8f9fa]">
+                <div className="hidden md:flex items-center gap-1 text-gray-800 dark:text-[#F5EFE3]">
                     {/* Categories Dropdown */}
                     <div
                         className="relative group"
                         onMouseEnter={() => setDropdownOpen(true)}
                         onMouseLeave={() => setDropdownOpen(false)}
                     >
-                        <span className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#DFE6EE] rounded-lg cursor-pointer transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">
+                        <span className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#EDE5D3] rounded-lg cursor-pointer transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">
                             Categories <ChevronDown size={14} className={`transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`} />
                         </span>
 
                         {dropdownOpen && (
-                            <div className="absolute top-[calc(100%+8px)] left-0 min-w-[180px] bg-white dark:bg-[#0B0F15] border border-emerald-500/20 rounded-xl shadow-[0_12px_40px_rgba(16,185,129,0.15)] p-1.5 z-50 animate-[fadeDown_0.15s_ease-out]">
+                            <div className="absolute top-[calc(100%+8px)] left-0 min-w-[180px] bg-white dark:bg-[#1B1710] border border-emerald-500/20 rounded-xl shadow-[0_12px_40px_rgba(194,87,27,0.15)] p-1.5 z-50 animate-[fadeDown_0.15s_ease-out]">
                                 {categories.map((cat) => (
-                                    <Link key={cat} href={`/Home/${cat.toLowerCase()}`} className="block px-3.5 py-2 text-sm text-gray-700 dark:text-[#DFE6EE] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">
+                                    <Link key={cat} href={`/Home/${cat.toLowerCase()}`} className="block px-3.5 py-2 text-sm text-gray-700 dark:text-[#EDE5D3] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">
                                         {cat}
                                     </Link>
                                 ))}
@@ -186,30 +187,30 @@ export default function Navbar() {
                         )}
                     </div>
 
-                    <Link href="/Home/deals" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#DFE6EE] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">Deals</Link>
-                    <Link href="/Home/new-arrivals" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#DFE6EE] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">New Arrivals</Link>
-                    <Link href="/Home/support" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#DFE6EE] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">Support</Link>
+                    <Link href="/Home/deals" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#EDE5D3] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">Deals</Link>
+                    <Link href="/Home/new-arrivals" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#EDE5D3] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">New Arrivals</Link>
+                    <Link href="/Home/support" className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-[#EDE5D3] rounded-lg transition-colors duration-150 hover:bg-emerald-500/10 hover:text-emerald-400">Support</Link>
                 </div>
 
                 {/* Search Bar (Desktop) */}
                 <div ref={searchRef} className="hidden md:flex flex-1 md:max-w-[340px] lg:max-w-[420px] relative items-center">
                     <form onSubmit={handleSearch} className="w-full relative">
-                        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#7C94B0] pointer-events-none" />
+                        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#8A7B60] pointer-events-none" />
                         <input
                             type="search"
                             value={searchValue}
                             onChange={(e) => setSearchValue(e.target.value)}
                             onFocus={() => { if (searchValue) setSearchValue(searchValue) }} // ensures dropdown opens if there's text
                             placeholder="Search for gadgets..."
-                            className="w-full py-2.5 pr-3.5 pl-9 text-sm text-gray-900 dark:text-white bg-[rgba(255,255,255,0.05)] border border-[rgba(16,185,129,0.2)] rounded-xl outline-none transition-all duration-150 placeholder:text-[#4A4D72] focus:border-[rgba(16,185,129,0.6)] focus:ring-4 focus:ring-[rgba(16,185,129,0.1)] focus:bg-[rgba(255,255,255,0.07)]"
+                            className="w-full py-2.5 pr-3.5 pl-9 text-sm text-gray-900 dark:text-white bg-[rgba(255,255,255,0.05)] border border-[rgba(194,87,27,0.2)] rounded-xl outline-none transition-all duration-150 placeholder:text-[#A2937B] focus:border-[rgba(194,87,27,0.6)] focus:ring-4 focus:ring-[rgba(194,87,27,0.1)] focus:bg-[rgba(255,255,255,0.07)]"
                         />
                     </form>
 
                     {/* Desktop Search Dropdown */}
                     {(searchResults.length > 0 || isSearching) && searchValue.trim() && (
-                        <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-[#0B0F15] border border-emerald-500/20 rounded-xl shadow-[0_12px_40px_rgba(16,185,129,0.15)] overflow-hidden z-[110] animate-[fadeDown_0.15s_ease-out]">
+                        <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-[#1B1710] border border-emerald-500/20 rounded-xl shadow-[0_12px_40px_rgba(194,87,27,0.15)] overflow-hidden z-[110] animate-[fadeDown_0.15s_ease-out]">
                             {isSearching ? (
-                                <div className="p-4 text-center text-sm text-gray-500 dark:text-[#7C94B0] flex items-center justify-center gap-2">
+                                <div className="p-4 text-center text-sm text-gray-500 dark:text-[#8A7B60] flex items-center justify-center gap-2">
                                     <div className="w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
                                     Searching...
                                 </div>
@@ -222,7 +223,7 @@ export default function Navbar() {
                                             onClick={() => { setSearchValue(""); setSearchResults([]); }}
                                             className="flex items-center gap-3 p-3 hover:bg-emerald-500/10 border-b border-white/5 last:border-0 transition-colors group"
                                         >
-                                            <div className="w-10 h-10 bg-white dark:bg-[#0f151c] rounded flex items-center justify-center shrink-0">
+                                            <div className="w-10 h-10 bg-white dark:bg-[#221C12] rounded flex items-center justify-center shrink-0">
                                                 <img src={p.image || p.image_url} alt={p.title || p.name} className="max-w-full max-h-full object-contain mix-blend-darken" />
                                             </div>
                                             <div className="flex-1 min-w-0">
@@ -234,7 +235,7 @@ export default function Navbar() {
                                 </div>
                             ) : null}
                             {!isSearching && searchResults.length === 0 && (
-                                <div className="p-4 text-center text-sm text-gray-500 dark:text-[#7C94B0]">No products found</div>
+                                <div className="p-4 text-center text-sm text-gray-500 dark:text-[#8A7B60]">No products found</div>
                             )}
                         </div>
                     )}
@@ -245,7 +246,7 @@ export default function Navbar() {
                     {/* Theme Toggle */}
                     <button
                         onClick={toggleTheme}
-                        className="relative w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 dark:text-[#7C94B0] transition-colors duration-150 hover:bg-gray-100 dark:hover:bg-emerald-500/10 hover:text-emerald-500 dark:hover:text-emerald-400"
+                        className="relative w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 dark:text-[#8A7B60] transition-colors duration-150 hover:bg-gray-100 dark:hover:bg-emerald-500/10 hover:text-emerald-500 dark:hover:text-emerald-400"
                         aria-label="Toggle Theme"
                         title={mounted ? `Switch to ${resolvedTheme === 'dark' ? 'light' : 'dark'} mode` : "Theme"}
                     >
@@ -279,14 +280,14 @@ export default function Navbar() {
                             className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-emerald-500/10 transition-colors group"
                             aria-label="User menu"
                         >
-                            <div className="w-[34px] h-[34px] rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-gray-900 dark:text-white text-xs font-black border-2 border-transparent group-hover:border-emerald-400/50 transition-all shadow-[0_2px_8px_rgba(16,185,129,0.35)]">
+                            <div className="w-[34px] h-[34px] rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-gray-900 dark:text-white text-xs font-black border-2 border-transparent group-hover:border-emerald-400/50 transition-all shadow-[0_2px_8px_rgba(194,87,27,0.35)]">
                                 {userInitials}
                             </div>
-                            <ChevronDown size={14} className={`text-gray-500 dark:text-[#7C94B0] transition-transform duration-200 ${userDropdownOpen ? 'rotate-180' : ''}`} />
+                            <ChevronDown size={14} className={`text-gray-500 dark:text-[#8A7B60] transition-transform duration-200 ${userDropdownOpen ? 'rotate-180' : ''}`} />
                         </button>
 
                         {userDropdownOpen && (
-                            <div className="absolute top-[calc(100%+8px)] right-0 min-w-[210px] bg-white dark:bg-[#0B0F15] border border-emerald-500/20 rounded-2xl shadow-[0_16px_48px_rgba(16,185,129,0.18)] p-1.5 z-[200] animate-[fadeDown_0.15s_ease-out]">
+                            <div className="absolute top-[calc(100%+8px)] right-0 min-w-[210px] bg-white dark:bg-[#1B1710] border border-emerald-500/20 rounded-2xl shadow-[0_16px_48px_rgba(194,87,27,0.18)] p-1.5 z-[200] animate-[fadeDown_0.15s_ease-out]">
                                 <div className="px-3 py-2 mb-1 border-b border-gray-200 dark:border-white/5">
                                     <p className="text-xs font-bold text-gray-900 dark:text-white truncate">{authUser?.email}</p>
                                     {isAdmin && <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">ADMIN</span>}
@@ -294,7 +295,7 @@ export default function Navbar() {
                                 <Link
                                     href="/profile"
                                     onClick={() => setUserDropdownOpen(false)}
-                                    className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-[#DFE6EE] rounded-xl hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors font-medium"
+                                    className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-[#EDE5D3] rounded-xl hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors font-medium"
                                 >
                                     <User size={15} /> My Profile
                                 </Link>
@@ -302,7 +303,7 @@ export default function Navbar() {
                                     <Link
                                         href="/admin"
                                         onClick={() => setUserDropdownOpen(false)}
-                                        className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-[#DFE6EE] rounded-xl hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors font-medium"
+                                        className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-[#EDE5D3] rounded-xl hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors font-medium"
                                     >
                                         <LayoutDashboard size={15} /> Admin Dashboard
                                     </Link>
@@ -336,25 +337,25 @@ export default function Navbar() {
             {mobileOpen && (
                 <div
                     ref={mobileMenuRef}
-                    className="md:hidden relative z-[100] bg-white dark:bg-[#040608]/98 border-t border-[rgba(139,92,246,0.15)] px-5 pt-3 pb-5 flex flex-col gap-0.5 animate-[fadeDown_0.2s_ease-out] max-h-[calc(100vh-64px)] overflow-y-auto overscroll-contain"
+                    className="md:hidden relative z-[100] bg-white dark:bg-[#14100A]/98 border-t border-[rgba(194,87,27,0.15)] px-5 pt-3 pb-5 flex flex-col gap-0.5 animate-[fadeDown_0.2s_ease-out] max-h-[calc(100vh-64px)] overflow-y-auto overscroll-contain"
                 >
                     <div ref={mobileSearchRef} className="relative mb-2.5">
                         <form onSubmit={handleSearch} className="w-full relative">
-                            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#7C94B0] pointer-events-none" />
+                            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-[#8A7B60] pointer-events-none" />
                             <input
                                 type="search"
                                 value={searchValue}
                                 onChange={(e) => setSearchValue(e.target.value)}
                                 placeholder="Search for gadgets..."
-                                className="w-full py-2.5 pr-3.5 pl-9 text-sm text-gray-900 dark:text-white bg-white dark:bg-[#0f151c] border border-gray-200 dark:border-white/10 rounded-lg outline-none focus:border-emerald-400"
+                                className="w-full py-2.5 pr-3.5 pl-9 text-sm text-gray-900 dark:text-white bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-lg outline-none focus:border-emerald-400"
                             />
                         </form>
 
                         {/* Mobile Search Dropdown */}
                         {(searchResults.length > 0 || isSearching) && searchValue.trim() && (
-                            <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-[#0B0F15] border border-gray-200 dark:border-white/10 rounded-xl shadow-lg overflow-hidden z-[200] animate-[fadeDown_0.15s_ease-out]">
+                            <div className="absolute top-[calc(100%+8px)] left-0 w-full bg-white dark:bg-[#1B1710] border border-gray-200 dark:border-white/10 rounded-xl shadow-lg overflow-hidden z-[200] animate-[fadeDown_0.15s_ease-out]">
                                 {isSearching ? (
-                                    <div className="p-4 text-center text-sm text-gray-500 dark:text-[#7C94B0] flex items-center justify-center gap-2">
+                                    <div className="p-4 text-center text-sm text-gray-500 dark:text-[#8A7B60] flex items-center justify-center gap-2">
                                         <div className="w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
                                         Searching...
                                     </div>
@@ -384,7 +385,7 @@ export default function Navbar() {
                                                 }}
                                                 className="w-full text-left flex items-center gap-3 p-3 hover:bg-emerald-500/10 border-b border-white/5 last:border-0 transition-colors group"
                                             >
-                                                <div className="w-10 h-10 bg-white dark:bg-[#0f151c] rounded flex items-center justify-center shrink-0">
+                                                <div className="w-10 h-10 bg-white dark:bg-[#221C12] rounded flex items-center justify-center shrink-0">
                                                     <img src={p.image || p.image_url} alt={p.title || p.name} className="max-w-full max-h-full object-contain mix-blend-darken" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
@@ -396,7 +397,7 @@ export default function Navbar() {
                                     </div>
                                 ) : null}
                                 {!isSearching && searchResults.length === 0 && (
-                                    <div className="p-4 text-center text-sm text-gray-500 dark:text-[#7C94B0]">No products found</div>
+                                    <div className="p-4 text-center text-sm text-gray-500 dark:text-[#8A7B60]">No products found</div>
                                 )}
                             </div>
                         )}

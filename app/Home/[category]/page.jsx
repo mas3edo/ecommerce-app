@@ -1,4 +1,4 @@
-import { supabase, fetchCategories } from "../../lib/data";
+import { fetchCategories, fetchProducts } from "../../lib/data";
 import CategoryContent from "./CategoryContent";
 
 export default async function CategoryPage({ params }) {
@@ -11,20 +11,16 @@ export default async function CategoryPage({ params }) {
         (cat.name || cat.title || '').toLowerCase().replace(/\s+/g, '') === normalizedParam
     );
 
-    let rawData = [];
-
-    if (currentCategory && currentCategory.id) {
-        const { data: prodData, error } = await supabase
-            .from('products')
-            .select('*')
-            .eq('category_id', currentCategory.id);
-
-        if (!error && prodData) {
-            rawData = prodData;
-        } else if (error) {
-            console.error('Error fetching products:', error);
-        }
-    }
+    // Products for this category: match by category_id when the real
+    // backend provides it, otherwise by category name (bundled catalog).
+    const allProducts = await fetchProducts();
+    const wanted = (currentCategory?.name || currentCategory?.title || category || "")
+        .toLowerCase().replace(/\s+/g, '');
+    let rawData = allProducts.filter((p) => {
+        if (currentCategory?.id != null && p.category_id === currentCategory.id) return true;
+        const pc = String(p.category || "").toLowerCase().replace(/\s+/g, '');
+        return pc && pc === wanted;
+    });
 
     const data = rawData.map(p => ({
         ...p,

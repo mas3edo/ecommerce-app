@@ -6,7 +6,7 @@ export function ThemeProvider({ children }) {
   return (
     <NextThemesProvider 
       attribute="class" 
-      defaultTheme="dark"
+      defaultTheme="light"
       themes={["light", "dark"]}
       enableSystem={false}
       storageKey="theme-preference"

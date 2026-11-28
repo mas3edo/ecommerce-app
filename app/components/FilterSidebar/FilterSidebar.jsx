@@ -45,11 +45,11 @@ export default function FilterSidebar({
 
             {/* Sidebar Content */}
             <aside className={`
-                fixed top-0 left-0 h-full w-[320px] bg-white dark:bg-[#0B0F15] z-[70] p-8 overflow-y-auto transition-transform duration-300 ease-out lg:hidden
+                fixed top-0 left-0 h-full w-[320px] bg-white dark:bg-[#1B1710] z-[70] p-8 overflow-y-auto transition-transform duration-300 ease-out lg:hidden
                 ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}
             `}>
                 <div className="flex items-center justify-between mb-8">
-                    <h3 className="text-2xl font-black text-[#0F172A] uppercase tracking-tight">Filters</h3>
+                    <h3 className="text-2xl font-black text-[#2A2118] uppercase tracking-tight">Filters</h3>
                     <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-xl transition-colors">
                         <X size={24} />
                     </button>
@@ -77,7 +77,7 @@ export default function FilterSidebar({
                 <div className="mt-10">
                     <button 
                         onClick={onClose}
-                        className="w-full py-4 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-2xl shadow-xl hover:bg-slate-800 transition-all uppercase tracking-widest"
+                        className="w-full py-4 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-2xl shadow-xl hover:bg-slate-800 transition-all uppercase tracking-widest"
                     >
                         Show Results
                     </button>
@@ -87,7 +87,7 @@ export default function FilterSidebar({
             {/* Desktop Sidebar (Permanent) */}
             <aside className="hidden lg:block w-72 shrink-0 sticky top-24 self-start">
                  <div className="flex items-center justify-between mb-8">
-                    <h3 className="text-xl font-black text-[#0F172A] uppercase tracking-tight">Filters</h3>
+                    <h3 className="text-xl font-black text-[#2A2118] uppercase tracking-tight">Filters</h3>
                     <button 
                         onClick={resetFilters}
                         className="text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors uppercase tracking-widest"
@@ -143,7 +143,7 @@ function FilterContent({
                     <div className="flex flex-col gap-3.5">
                         {availableBrands.map((brand) => (
                             <label key={brand} className="flex items-center gap-3.5 cursor-pointer group">
-                                <div className={`w-5 h-5 rounded-[6px] border-2 flex items-center justify-center transition-all ${selectedBrands.includes(brand) ? 'bg-[#10B981] border-[#10B981] shadow-lg shadow-emerald-500/20' : 'bg-white dark:bg-[#0B0F15] border-gray-200 dark:border-white/10 group-hover:border-[#10B981]'}`}>
+                                <div className={`w-5 h-5 rounded-[6px] border-2 flex items-center justify-center transition-all ${selectedBrands.includes(brand) ? 'bg-[#C2571B] border-[#C2571B] shadow-lg shadow-emerald-500/20' : 'bg-white dark:bg-[#1B1710] border-gray-200 dark:border-white/10 group-hover:border-[#C2571B]'}`}>
                                     {selectedBrands.includes(brand) && (
                                         <svg className="w-3 h-3 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={4}>
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -151,7 +151,7 @@ function FilterContent({
                                     )}
                                 </div>
                                 <input type="checkbox" className="hidden" checked={selectedBrands.includes(brand)} onChange={() => toggleBrand(brand)} />
-                                <span className={`text-[15px] font-bold transition-colors ${selectedBrands.includes(brand) ? 'text-[#0F172A]' : 'text-slate-500 group-hover:text-[#0F172A]'}`}>{brand}</span>
+                                <span className={`text-[15px] font-bold transition-colors ${selectedBrands.includes(brand) ? 'text-[#2A2118]' : 'text-slate-500 group-hover:text-[#2A2118]'}`}>{brand}</span>
                             </label>
                         ))}
                     </div>
@@ -168,12 +168,12 @@ function FilterContent({
                         max={maxPossiblePrice} 
                         value={priceRange} 
                         onChange={(e) => setPriceRange(Number(e.target.value))}
-                        className="w-full h-1.5 bg-gray-200 rounded-full appearance-none cursor-pointer accent-[#10B981]"
+                        className="w-full h-1.5 bg-gray-200 rounded-full appearance-none cursor-pointer accent-[#C2571B]"
                     />
                 </div>
                 <div className="flex items-center h-12 gap-3">
                     <div className="flex-1 h-full border-2 border-gray-200 rounded-xl flex items-center justify-center bg-slate-50/50">
-                        <span className="text-sm font-black text-[#0F172A]">$0</span>
+                        <span className="text-sm font-black text-[#2A2118]">$0</span>
                     </div>
                     <div className="flex-1 h-full border-2 border-emerald-100 rounded-xl flex items-center justify-center bg-emerald-50/30">
                         <span className="text-sm font-black text-emerald-600">${priceRange}</span>
@@ -193,7 +193,7 @@ function FilterContent({
                                 className={`px-4 py-2.5 text-xs font-black rounded-xl border-2 transition-all uppercase ${
                                     selectedRam === ram 
                                     ? 'border-emerald-400 text-emerald-600 bg-emerald-50 shadow-sm' 
-                                    : 'border-gray-200 text-slate-400 bg-white dark:bg-[#0B0F15] hover:border-slate-300'
+                                    : 'border-gray-200 text-slate-400 bg-white dark:bg-[#1B1710] hover:border-slate-300'
                                 }`}
                             >
                                 {ram}
@@ -214,14 +214,14 @@ function FilterContent({
                                     <input 
                                         type="radio" 
                                         name="storage" 
-                                        className="peer appearance-none w-5 h-5 border-2 border-gray-200 dark:border-white/10 rounded-full checked:border-[#10B981] transition-all cursor-pointer bg-white dark:bg-[#0B0F15] group-hover:border-[#10B981]"
+                                        className="peer appearance-none w-5 h-5 border-2 border-gray-200 dark:border-white/10 rounded-full checked:border-[#C2571B] transition-all cursor-pointer bg-white dark:bg-[#1B1710] group-hover:border-[#C2571B]"
                                         checked={selectedStorage === storage}
                                         onChange={() => setSelectedStorage(prev => prev === storage ? null : storage)}
                                         onClick={() => { if(selectedStorage === storage) setSelectedStorage(null) }}
                                     />
-                                    <div className="absolute w-2 h-2 bg-[#10B981] rounded-full scale-0 peer-checked:scale-100 transition-transform duration-200 pointer-events-none"></div>
+                                    <div className="absolute w-2 h-2 bg-[#C2571B] rounded-full scale-0 peer-checked:scale-100 transition-transform duration-200 pointer-events-none"></div>
                                 </div>
-                                <span className={`text-[15px] font-bold transition-colors ${selectedStorage === storage ? 'text-[#0F172A]' : 'text-slate-500 group-hover:text-[#0F172A]'}`}>{storage}</span>
+                                <span className={`text-[15px] font-bold transition-colors ${selectedStorage === storage ? 'text-[#2A2118]' : 'text-slate-500 group-hover:text-[#2A2118]'}`}>{storage}</span>
                             </label>
                         ))}
                     </div>
@@ -243,7 +243,7 @@ function FilterContent({
                                     <Star key={i} size={15} fill={i < rating ? "currentColor" : "none"} className={i < rating ? "" : "text-gray-200"} />
                                 ))}
                             </div>
-                            <span className="text-[13px] font-extrabold text-[#0F172A] uppercase tracking-tighter">& Up</span>
+                            <span className="text-[13px] font-extrabold text-[#2A2118] uppercase tracking-tighter">& Up</span>
                         </button>
                     ))}
                 </div>

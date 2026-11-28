@@ -2,11 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { supabase } from "../lib/data";
+import { getSupabase } from "../lib/data";
 import LoadingAnimation from "./LoadingAnimation";
 
-// Public-only route (login/register page)
-const PUBLIC_ONLY = ["/"];
+// Pages anyone can browse without an account (storefront).
+// Everything else (checkout, profile, admin, setup-admin) needs a session.
+const PUBLIC_PREFIXES = ["/", "/Home", "/product", "/auth/callback"];
+
+function isPublic(pathname) {
+    return PUBLIC_PREFIXES.some(
+        (p) => pathname === p || pathname.startsWith(p + "/")
+    );
+}
 
 export default function RouteGuard({ children }) {
     const router = useRouter();
@@ -14,37 +21,42 @@ export default function RouteGuard({ children }) {
     const [checking, setChecking] = useState(true);
 
     useEffect(() => {
-        const checkSession = async () => {
-            // Allow auth callback route without checking session
-            if (pathname === "/auth/callback") {
-                setChecking(false);
-                return;
-            }
+        const supabase = getSupabase();
 
-            const { data: { session } } = await supabase.auth.getSession();
-            if (!session) {
-                // No session → send to login unless already on login page
-                if (pathname !== "/") {
-                    router.replace("/");
+        // No backend configured: open demo mode, no redirects.
+        if (!supabase) {
+            setChecking(false);
+            return;
+        }
+
+        const checkSession = async () => {
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                if (!session) {
+                    if (!isPublic(pathname)) {
+                        router.replace("/");
+                    } else {
+                        setChecking(false);
+                    }
                 } else {
-                    setChecking(false);
+                    // Signed-in users land on the storefront, not the login page
+                    if (pathname === "/") {
+                        router.replace("/Home");
+                    } else {
+                        setChecking(false);
+                    }
                 }
-            } else {
-                // Has session — allow /setup-admin without redirect
-                if (pathname === "/") {
-                    router.replace("/Home");
-                } else {
-                    setChecking(false);
-                }
+            } catch {
+                // Backend unreachable: stay on the page, don't bounce users
+                setChecking(false);
             }
         };
 
         checkSession();
 
-        // Listen for auth changes
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
             if (!session) {
-                if (pathname !== "/" && pathname !== "/auth/callback") {
+                if (!isPublic(pathname)) {
                     router.replace("/");
                 }
             } else {

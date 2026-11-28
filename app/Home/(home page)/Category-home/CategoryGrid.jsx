@@ -3,64 +3,39 @@
 import { ArrowRight, Laptop, Smartphone, Headphones, Gamepad2, Blocks } from "lucide-react";
 import Link from "next/link";
 
-const ICON_COLORS = ['#8B5CF6','#06B6D4','#A78BFA','#67E8F9'];
 const ICON_MAP = { Laptop, Smartphone, Headphones, Gamepad2, Blocks };
 
 export default function CategoryGrid({ categories }) {
     return (
         <>
             {/* Header */}
-            <div style={{display:'flex',flexWrap:'wrap',alignItems:'flex-end',justifyContent:'space-between',gap:'16px',marginBottom:'32px'}}>
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
                 <div>
-                    <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'#F1F5F9',letterSpacing:'-0.03em',marginBottom:'6px',margin:'0 0 6px'}}>
+                    <h2 className="font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.03em] text-[#1B1710] dark:text-[#F5EFE3] mb-1.5">
                         Shop by Category
                     </h2>
-                    <p style={{color:'#64748B',fontSize:'0.9375rem',margin:0}}>Discover the best in modern tech.</p>
+                    <p className="text-[#665A45] dark:text-[#B3A488] text-[0.9375rem]">Discover the best in modern tech.</p>
                 </div>
-                <Link href="/Home/category" style={{display:'flex',alignItems:'center',gap:'6px',color:'#8B5CF6',fontWeight:600,fontSize:'14px',textDecoration:'none'}}>
+                <Link href="/Home/category" className="flex items-center gap-1.5 text-[#C2571B] dark:text-[#DF9C6C] font-semibold text-sm no-underline hover:text-[#8F3E0F] dark:hover:text-[#D9A441] transition-colors">
                     View All <ArrowRight size={16} />
                 </Link>
             </div>
 
             {/* Grid */}
-            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))',gap:'20px'}}>
-                {categories.map((category, idx) => {
+            <div className="grid gap-5" style={{gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))'}}>
+                {categories.map((category) => {
                     const Icon = ICON_MAP[category.iconName] || Blocks;
-                    const color = ICON_COLORS[idx % ICON_COLORS.length];
                     return (
                         <Link key={category.id} href={category.href}
-                            style={{
-                                display:'flex',flexDirection:'column',alignItems:'flex-start',
-                                background:'linear-gradient(135deg,rgba(139,92,246,0.07),rgba(6,182,212,0.03))',
-                                border:'1px solid rgba(139,92,246,0.15)',borderRadius:'20px',
-                                padding:'24px',transition:'all 0.3s cubic-bezier(0.4,0,0.2,1)',
-                                textDecoration:'none',cursor:'pointer'
-                            }}
-                            onMouseEnter={e=>{
-                                e.currentTarget.style.borderColor='rgba(139,92,246,0.45)';
-                                e.currentTarget.style.transform='translateY(-4px)';
-                                e.currentTarget.style.boxShadow='0 0 0 1px rgba(139,92,246,0.2),0 24px 60px rgba(0,0,0,0.6),0 0 30px rgba(139,92,246,0.12)';
-                            }}
-                            onMouseLeave={e=>{
-                                e.currentTarget.style.borderColor='rgba(139,92,246,0.15)';
-                                e.currentTarget.style.transform='translateY(0)';
-                                e.currentTarget.style.boxShadow='none';
-                            }}
+                            className="group flex flex-col items-start bg-[#FFFDF7] dark:bg-[#1B1710] border border-[rgba(194,87,27,0.16)] dark:border-[rgba(194,87,27,0.25)] rounded-[20px] p-6 no-underline transition-all duration-300 hover:border-[rgba(194,87,27,0.45)] hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(27,23,16,0.12)] dark:hover:shadow-[0_24px_60px_rgba(0,0,0,0.6),0_0_30px_rgba(194,87,27,0.15)]"
                         >
-                            <div style={{
-                                width:'52px',height:'52px',borderRadius:'14px',
-                                background:`linear-gradient(135deg,${color}22,${color}11)`,
-                                border:`1px solid ${color}33`,
-                                display:'flex',alignItems:'center',justifyContent:'center',
-                                marginBottom:'56px',color,
-                                boxShadow:`0 0 16px ${color}22`
-                            }}>
+                            <div className="w-[52px] h-[52px] rounded-[14px] bg-[rgba(194,87,27,0.09)] dark:bg-[rgba(194,87,27,0.14)] border border-[rgba(194,87,27,0.22)] flex items-center justify-center mb-14 text-[#C2571B] dark:text-[#DF9C6C]">
                                 <Icon size={22} />
                             </div>
-                            <h3 style={{color:'#F1F5F9',fontSize:'1.0625rem',fontWeight:700,marginBottom:'4px',fontFamily:"'Space Grotesk',sans-serif",margin:'0 0 4px'}}>
+                            <h3 className="font-['Space_Grotesk'] text-[#1B1710] dark:text-[#F5EFE3] text-[1.0625rem] font-bold mb-1">
                                 {category.title}
                             </h3>
-                            <p style={{color:'#64748B',fontSize:'0.875rem',margin:0}}>{category.description}</p>
+                            <p className="text-[#8A7B60] text-[0.875rem]">{category.description}</p>
                         </Link>
                     );
                 })}

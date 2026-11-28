@@ -1,4 +1,4 @@
-import { supabase } from "../../lib/data";
+import { fetchProductById } from "../../lib/data";
 import { Star, ArrowLeft, Truck, ShieldCheck, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import ProductActions from "./ProductActions";
@@ -17,7 +17,7 @@ const StarRating = ({ rating, count }) => {
                     />
                 ))}
             </div>
-            <span className="text-sm text-[#64748B] font-medium ml-1">({count || '0'} reviews)</span>
+            <span className="text-sm text-[#8A7B60] font-medium ml-1">({count || '0'} reviews)</span>
         </div>
     );
 };
@@ -26,19 +26,16 @@ export default async function ProductDetail({ params }) {
     // Await params for Next.js 15+ 
     const { id } = await params;
 
-    // Fetch product
-    const { data: dbProduct, error } = await supabase
-        .from('products')
-        .select('*')
-        .eq('id', id)
-        .single();
+    // Fetch product (Supabase with bundled-catalog fallback)
+    const dbProduct = await fetchProductById(id);
+    const error = dbProduct ? null : new Error("not found");
 
     if (error || !dbProduct) {
         return (
-            <div className="min-h-screen bg-white dark:bg-[#0f151c] flex flex-col items-center justify-center p-6">
+            <div className="min-h-screen bg-white dark:bg-[#221C12] flex flex-col items-center justify-center p-6">
                 <div className="text-center">
                     <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Product Not Found</h1>
-                    <p className="text-gray-500 dark:text-[#7C94B0] mb-8">We couldn't find the product you're looking for. It may have been removed or the ID is invalid.</p>
+                    <p className="text-gray-500 dark:text-[#8A7B60] mb-8">We couldn't find the product you're looking for. It may have been removed or the ID is invalid.</p>
                     <Link href="/Home" className="px-6 py-3 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors inline-flex items-center gap-2">
                         <ArrowLeft size={18} /> Continue Shopping
                     </Link>
@@ -60,11 +57,11 @@ export default async function ProductDetail({ params }) {
     };
 
     return (
-        <div className="min-h-screen bg-white dark:bg-[#0B0F15] font-['public-sans',sans-serif]">
+        <div className="min-h-screen bg-white dark:bg-[#1B1710] font-['Inter',sans-serif]">
             {/* Breadcrumb / Back Navigation */}
-            <div className="bg-white dark:bg-[#0f151c] border-b border-gray-200 dark:border-white/5 py-4">
+            <div className="bg-white dark:bg-[#221C12] border-b border-gray-200 dark:border-white/5 py-4">
                 <div className="max-w-7xl mx-auto px-6">
-                    <Link href="/Home" className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-[#7C94B0] hover:text-emerald-400 font-medium transition-colors border border-transparent hover:border-emerald-200 px-3 py-1.5 rounded-lg -ml-3">
+                    <Link href="/Home" className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-[#8A7B60] hover:text-emerald-400 font-medium transition-colors border border-transparent hover:border-emerald-200 px-3 py-1.5 rounded-lg -ml-3">
                         <ArrowLeft size={16} />
                         Back to Shop
                     </Link>
@@ -76,7 +73,7 @@ export default async function ProductDetail({ params }) {
 
                     {/* Image Section */}
                     <div className="w-full md:w-1/2 lg:w-[500px] shrink-0  top-24">
-                        <div className="aspect-square bg-white dark:bg-[#0f151c] rounded-3xl border border-gray-200 dark:border-white/5 flex items-center justify-center p-8 relative overflow-hidden mix-blend-multiply shadow-sm">
+                        <div className="aspect-square bg-white dark:bg-[#221C12] rounded-3xl border border-gray-200 dark:border-white/5 flex items-center justify-center p-8 relative overflow-hidden mix-blend-multiply shadow-sm">
                             {(product.isHotDeal || product.originalPrice) && (
                                 <div className="absolute top-6 left-6 z-10 bg-[#f97316] text-gray-900 dark:text-white text-xs font-bold px-3 py-1.5 rounded-md shadow-sm tracking-wide">
                                     HOT DEAL
@@ -97,7 +94,7 @@ export default async function ProductDetail({ params }) {
                                 {product.brand}
                             </div>
                         )}
-                        <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#0F172A] leading-[1.15] tracking-tight mb-5">
+                        <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#2A2118] leading-[1.15] tracking-tight mb-5">
                             {product.title}
                         </h1>
 
@@ -111,7 +108,7 @@ export default async function ProductDetail({ params }) {
                         </div>
 
                         <div className="mb-8 flex items-end gap-3">
-                            <span className="text-4xl font-black text-[#10B981] font-['inter',sans-serif]">
+                            <span className="text-4xl font-black text-[#C2571B] font-['inter',sans-serif]">
                                 ${Number(product.price).toFixed(2)}
                             </span>
                             {product.originalPrice && (
@@ -121,13 +118,13 @@ export default async function ProductDetail({ params }) {
                             )}
                         </div>
 
-                        <p className="text-[#475569] text-base leading-relaxed mb-8">
+                        <p className="text-[#665A45] text-base leading-relaxed mb-8">
                             {product.description}
                         </p>
 
                         {/* Specs (if available) */}
                         {(product.ram || product.storage || product.color) && (
-                            <div className="mb-8 p-5 bg-white dark:bg-[#0f151c] rounded-2xl border border-gray-200 dark:border-white/5 grid grid-cols-2 gap-4">
+                            <div className="mb-8 p-5 bg-white dark:bg-[#221C12] rounded-2xl border border-gray-200 dark:border-white/5 grid grid-cols-2 gap-4">
                                 {product.ram && (
                                     <div>
                                         <div className="text-xs text-slate-500 font-medium mb-1">RAM Memory</div>
@@ -154,19 +151,19 @@ export default async function ProductDetail({ params }) {
                                 <div className="w-12 h-12 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center shrink-0">
                                     <Truck size={20} />
                                 </div>
-                                <span className="text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] leading-tight">Free USA<br />Shipping</span>
+                                <span className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] leading-tight">Free USA<br />Shipping</span>
                             </div>
                             <div className="flex items-center gap-3">
                                 <div className="w-12 h-12 bg-green-50 text-green-500 rounded-full flex items-center justify-center shrink-0">
                                     <ShieldCheck size={20} />
                                 </div>
-                                <span className="text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] leading-tight">1 Year<br />Warranty</span>
+                                <span className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] leading-tight">1 Year<br />Warranty</span>
                             </div>
                             <div className="flex items-center gap-3">
                                 <div className="w-12 h-12 bg-purple-50 text-purple-500 rounded-full flex items-center justify-center shrink-0">
                                     <RefreshCw size={20} />
                                 </div>
-                                <span className="text-sm font-semibold text-gray-700 dark:text-[#DFE6EE] leading-tight">30-Day<br />Returns</span>
+                                <span className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] leading-tight">30-Day<br />Returns</span>
                             </div>
                         </div>
 

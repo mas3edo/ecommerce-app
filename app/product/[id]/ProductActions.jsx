@@ -27,7 +27,7 @@ export default function ProductActions({ product }) {
             </button>
             <button
                 onClick={(e) => { e.preventDefault(); toggleFavorite(product); }}
-                className={`w-16 h-[60px] rounded-xl border flex items-center justify-center transition-all bg-white dark:bg-[#0B0F15] hover:shadow-md ${isFavorite ? 'border-red-500 text-red-500 bg-red-500/10' : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-[#7C94B0] hover:border-red-200 hover:text-red-500'}`}
+                className={`w-16 h-[60px] rounded-xl border flex items-center justify-center transition-all bg-white dark:bg-[#1B1710] hover:shadow-md ${isFavorite ? 'border-red-500 text-red-500 bg-red-500/10' : 'border-gray-200 dark:border-white/10 text-gray-500 dark:text-[#8A7B60] hover:border-red-200 hover:text-red-500'}`}
                 title={isFavorite ? "Remove from Favorites" : "Add to Favorites"}
             >
                 <Heart size={24} strokeWidth={2} fill={isFavorite ? "currentColor" : "none"} />

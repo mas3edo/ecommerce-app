@@ -5,12 +5,12 @@ import { Shield, Truck, RefreshCw, Headphones, CreditCard, Star } from "lucide-r
 import { useTheme } from "next-themes";
 
 const BRANDS = [
-    { name: "Apple", color: "#F1F5F9", bg: "rgba(255,255,255,0.05)", letter: "🍎" },
+    { name: "Apple", color: "#F5EFE3", bg: "rgba(255,255,255,0.05)", letter: "🍎" },
     { name: "Samsung", color: "#3B82F6", bg: "rgba(59,130,246,0.1)", letter: "S" },
-    { name: "Sony", color: "#F1F5F9", bg: "rgba(255,255,255,0.05)", letter: "S" },
+    { name: "Sony", color: "#F5EFE3", bg: "rgba(255,255,255,0.05)", letter: "S" },
     { name: "Dell", color: "#0EA5E9", bg: "rgba(14,165,233,0.1)", letter: "D" },
     { name: "LG", color: "#E11D48", bg: "rgba(225,29,72,0.1)", letter: "LG" },
-    { name: "Logitech", color: "#06B6D4", bg: "rgba(6,182,212,0.1)", letter: "L" },
+    { name: "Logitech", color: "#D9A441", bg: "rgba(217,164,65,0.1)", letter: "L" },
 ];
 
 const TRUST = [
@@ -18,7 +18,7 @@ const TRUST = [
         icon: <Truck size={24} />,
         title: "Free Shipping",
         desc: "On all orders over $100",
-        color: "#06B6D4", // Cyan
+        color: "#D9A441", // Cyan
     },
     {
         icon: <Shield size={24} />,
@@ -30,7 +30,7 @@ const TRUST = [
         icon: <RefreshCw size={24} />,
         title: "30-Day Returns",
         desc: "Hassle-free return policy",
-        color: "#8B5CF6", // Violet
+        color: "#C2571B", // Violet
     },
     {
         icon: <Headphones size={24} />,
@@ -62,8 +62,8 @@ export default function WhyUs() {
             <section
                 className="py-14"
                 style={{
-                    borderTop: isDark ? "1px solid rgba(139,92,246,0.1)" : "1px solid rgba(15,23,42,0.08)",
-                    borderBottom: isDark ? "1px solid rgba(139,92,246,0.1)" : "1px solid rgba(15,23,42,0.08)",
+                    borderTop: isDark ? "1px solid rgba(194,87,27,0.1)" : "1px solid rgba(15,23,42,0.08)",
+                    borderBottom: isDark ? "1px solid rgba(194,87,27,0.1)" : "1px solid rgba(15,23,42,0.08)",
                     background: isDark
                         ? "linear-gradient(90deg, rgba(7,8,15,1) 0%, rgba(13,14,26,1) 50%, rgba(7,8,15,1) 100%)"
                         : "transparent",
@@ -77,7 +77,7 @@ export default function WhyUs() {
                         >
                             Why Shop With Us?
                         </h2>
-                        <p style={{color:'#64748B',fontSize:'0.9375rem',margin:0}}>We go above and beyond for every customer.</p>
+                        <p style={{color:'var(--kc-subtle)',fontSize:'0.9375rem',margin:0}}>We go above and beyond for every customer.</p>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         {TRUST.map((item) => (
@@ -124,7 +124,7 @@ export default function WhyUs() {
                         (() => {
                             const fg = isDark
                                 ? brand.color
-                                : (brand.color === "#F1F5F9" ? "#0F172A" : brand.color);
+                                : (brand.color === "#F5EFE3" ? "#2A2118" : brand.color);
                             const bg = isDark
                                 ? brand.bg
                                 : (brand.bg === "rgba(255,255,255,0.05)" ? "rgba(15,23,42,0.06)" : brand.bg);

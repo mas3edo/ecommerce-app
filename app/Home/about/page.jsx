@@ -3,22 +3,22 @@ import { ArrowLeft, Zap } from 'lucide-react';
 
 export default function AboutPage() {
     return (
-        <div className="bg-white dark:bg-[#0B0F15] font-['public-sans',sans-serif]">
+        <div className="bg-white dark:bg-[#1B1710] font-['Inter',sans-serif]">
             {/* Main Content */}
             <main className="max-w-4xl mx-auto w-full px-6 py-16 md:py-24 animate-[fadeIn_0.5s_ease-out]">
                 <div className="text-center mb-16 px-4">
-                    <h1 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] tracking-tight mb-6">
-                        About TechFlow
+                    <h1 className="text-4xl md:text-5xl font-extrabold text-[#2A2118] tracking-tight mb-6">
+                        About kairo
                     </h1>
-                    <p className="text-lg md:text-xl text-[#64748B] max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-lg md:text-xl text-[#8A7B60] max-w-2xl mx-auto leading-relaxed">
                         We are passionate about delivering the most innovative and high-quality premium tech gadgets directly to you.
                     </p>
                 </div>
 
-                <div className="bg-white dark:bg-[#0B0F15] rounded-3xl p-8 md:p-12 shadow-lg shadow-gray-200/40 border border-gray-200 dark:border-white/5">
-                    <div className="space-y-8 text-[#475569] leading-relaxed text-base md:text-lg">
+                <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-8 md:p-12 shadow-lg shadow-gray-200/40 border border-gray-200 dark:border-white/5">
+                    <div className="space-y-8 text-[#665A45] leading-relaxed text-base md:text-lg">
                         <p>
-                            Founded in 2026, TechFlow started with a simple vision: to bridge the gap between cutting-edge technology and everyday consumers. We believe that premium tech shouldn't be a luxury, but an accessible tool that empowers you to live better, work smarter, and play harder.
+                            Founded in 2026, kairo started with a simple vision: to bridge the gap between cutting-edge technology and everyday consumers. We believe that premium tech shouldn't be a luxury, but an accessible tool that empowers you to live better, work smarter, and play harder.
                         </p>
                         <p>
                             Our expertly curated selection features only the highest-rated devices, rigorously tested by our team of hardware enthusiasts. From industry-leading smartphones and high-performance laptops to immersive audio gear, every product in our catalog embodies quality and innovation.
@@ -34,14 +34,14 @@ export default function AboutPage() {
                             </div>
                         </div>
                         <p>
-                            Thank you for choosing TechFlow. Whether you're upgrading your home office, building the ultimate gaming setup, or simply looking for the next best smartphone, we are here to power your digital life.
+                            Thank you for choosing kairo. Whether you're upgrading your home office, building the ultimate gaming setup, or simply looking for the next best smartphone, we are here to power your digital life.
                         </p>
                     </div>
                 </div>
 
                 <div className="mt-16 flex flex-col items-center">
                     <div className="w-16 h-1 bg-emerald-500 rounded-full mb-8"></div>
-                    <Link href="/Home" className="inline-block px-10 py-4 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-xl shadow-[0_8px_30px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(15,23,42,0.3)] hover:bg-[#1e293b]">
+                    <Link href="/Home" className="inline-block px-10 py-4 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl shadow-[0_8px_30px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(15,23,42,0.3)] hover:bg-[#1e293b]">
                         Explore Our Products
                     </Link>
                 </div>

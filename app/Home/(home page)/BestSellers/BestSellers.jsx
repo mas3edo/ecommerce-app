@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "../../../lib/data";
+import { fetchProducts } from "../../../lib/data";
 import { useStore } from "../../../store/store";
 import Link from "next/link";
 import { TrendingUp, ShoppingCart, Heart, Star, ArrowLeft, ArrowRight } from "lucide-react";
@@ -18,11 +18,7 @@ export default function BestSellers() {
 
     useEffect(() => {
         const fetch = async () => {
-            const { data } = await supabase
-                .from("products")
-                .select("*")
-                .order("id", { ascending: true })
-                .limit(8);
+            const data = await fetchProducts();
 
             if (data && data.length > 0) {
                 setProducts(data.map(p => ({
@@ -98,27 +94,27 @@ export default function BestSellers() {
                 <div className="flex items-center justify-between mb-8">
                     <div>
                         <div className="flex items-center gap-2 mb-1">
-                            <TrendingUp size={20} style={{color:'#06B6D4'}} />
-                            <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'#F1F5F9',letterSpacing:'-0.03em',margin:0}}>Best Sellers</h2>
+                            <TrendingUp size={20} style={{color:'#D9A441'}} />
+                            <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'var(--kc-ink)',letterSpacing:'-0.03em',margin:0}}>Best Sellers</h2>
                         </div>
-                        <p style={{color:'#64748B',fontSize:'0.9375rem',margin:0}}>Most loved products by our community.</p>
+                        <p style={{color:'var(--kc-subtle)',fontSize:'0.9375rem',margin:0}}>Most loved products by our community.</p>
                     </div>
                     <div className="flex items-center gap-2">
                         <button
                             onClick={() => scroll(-1)}
                             className="w-10 h-10 rounded-full flex items-center justify-center transition-all"
-                            style={{border:'1px solid rgba(139,92,246,0.2)',color:'#64748B',background:'rgba(255,255,255,0.02)'}}
-                            onMouseEnter={e=>{e.currentTarget.style.color='#8B5CF6';e.currentTarget.style.borderColor='rgba(139,92,246,0.6)';e.currentTarget.style.background='rgba(139,92,246,0.1)'}}
-                            onMouseLeave={e=>{e.currentTarget.style.color='#64748B';e.currentTarget.style.borderColor='rgba(139,92,246,0.2)';e.currentTarget.style.background='rgba(255,255,255,0.02)'}}
+                            style={{border:'1px solid rgba(194,87,27,0.2)',color:'var(--kc-subtle)',background:'rgba(255,255,255,0.02)'}}
+                            onMouseEnter={e=>{e.currentTarget.style.color='#C2571B';e.currentTarget.style.borderColor='rgba(194,87,27,0.6)';e.currentTarget.style.background='rgba(194,87,27,0.1)'}}
+                            onMouseLeave={e=>{e.currentTarget.style.color='#8A7B60';e.currentTarget.style.borderColor='rgba(194,87,27,0.2)';e.currentTarget.style.background='rgba(255,255,255,0.02)'}}
                         >
                             <ArrowLeft size={16} />
                         </button>
                         <button
                             onClick={() => scroll(1)}
                             className="w-10 h-10 rounded-full flex items-center justify-center transition-all"
-                            style={{border:'1px solid rgba(139,92,246,0.2)',color:'#64748B',background:'rgba(255,255,255,0.02)'}}
-                            onMouseEnter={e=>{e.currentTarget.style.color='#8B5CF6';e.currentTarget.style.borderColor='rgba(139,92,246,0.6)';e.currentTarget.style.background='rgba(139,92,246,0.1)'}}
-                            onMouseLeave={e=>{e.currentTarget.style.color='#64748B';e.currentTarget.style.borderColor='rgba(139,92,246,0.2)';e.currentTarget.style.background='rgba(255,255,255,0.02)'}}
+                            style={{border:'1px solid rgba(194,87,27,0.2)',color:'var(--kc-subtle)',background:'rgba(255,255,255,0.02)'}}
+                            onMouseEnter={e=>{e.currentTarget.style.color='#C2571B';e.currentTarget.style.borderColor='rgba(194,87,27,0.6)';e.currentTarget.style.background='rgba(194,87,27,0.1)'}}
+                            onMouseLeave={e=>{e.currentTarget.style.color='#8A7B60';e.currentTarget.style.borderColor='rgba(194,87,27,0.2)';e.currentTarget.style.background='rgba(255,255,255,0.02)'}}
                         >
                             <ArrowRight size={16} />
                         </button>
@@ -142,7 +138,7 @@ export default function BestSellers() {
                             <div key={product.id} className="w-56 shrink-0 group rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 relative glass-card">
                                 {/* Rank Badge */}
                                 <div className="absolute top-3 left-3 z-10 w-7 h-7 text-gray-900 dark:text-white text-xs font-black rounded-full flex items-center justify-center"
-                                    style={{background:'linear-gradient(135deg,#8B5CF6,#6366F1)',boxShadow:'0 0 10px rgba(139,92,246,0.4)'}}>
+                                    style={{background:'linear-gradient(135deg,#C2571B,#A84813)',boxShadow:'0 0 10px rgba(194,87,27,0.4)'}}>
                                     #{idx + 1}
                                 </div>
 
@@ -150,13 +146,13 @@ export default function BestSellers() {
                                 <button
                                     onClick={() => toggleFavorite(product)}
                                     className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition-all`}
-                                    style={{background: isFav ? 'linear-gradient(135deg,#EF4444,#B91C1C)' : 'rgba(255,255,255,0.05)',color: isFav ? 'white' : '#64748B',backdropFilter:'blur(4px)',border: isFav ? 'none' : '1px solid rgba(255,255,255,0.1)'}}
+                                    style={{background: isFav ? 'linear-gradient(135deg,#EF4444,#B91C1C)' : 'rgba(255,255,255,0.05)',color: isFav ? 'white' : '#8A7B60',backdropFilter:'blur(4px)',border: isFav ? 'none' : '1px solid rgba(255,255,255,0.1)'}}
                                 >
                                     <Heart size={14} fill={isFav ? "currentColor" : "none"} />
                                 </button>
 
                                 <Link href={`/product/${product.id}`}>
-                                    <div className="aspect-square flex items-center justify-center p-5 overflow-hidden" style={{background:'rgba(255,255,255,0.02)',borderBottom:'1px solid rgba(139,92,246,0.1)'}}>
+                                    <div className="aspect-square flex items-center justify-center p-5 overflow-hidden" style={{background:'rgba(255,255,255,0.02)',borderBottom:'1px solid rgba(194,87,27,0.1)'}}>
                                         <img
                                             src={product.image}
                                             alt={product.title}
@@ -167,29 +163,29 @@ export default function BestSellers() {
 
                                 <div className="p-4">
                                     {product.category && (
-                                        <span className="text-[10px] font-bold uppercase tracking-wider" style={{color:'#06B6D4'}}>{product.category}</span>
+                                        <span className="text-[10px] font-bold uppercase tracking-wider" style={{color:'#D9A441'}}>{product.category}</span>
                                     )}
                                     <Link href={`/product/${product.id}`} style={{textDecoration:'none'}}>
-                                        <h3 className="font-bold text-sm mt-0.5 mb-2 leading-tight line-clamp-2 transition-colors hover:text-indigo-400" style={{color:'#F1F5F9',fontFamily:"'Space Grotesk',sans-serif"}}>{product.title}</h3>
+                                        <h3 className="font-bold text-sm mt-0.5 mb-2 leading-tight line-clamp-2 transition-colors hover:text-indigo-400" style={{color:'var(--kc-ink)',fontFamily:"'Space Grotesk',sans-serif"}}>{product.title}</h3>
                                     </Link>
                                     <div className="flex text-[#facc15] mb-2">
                                         {[...Array(5)].map((_, i) => (
-                                            <Star key={i} size={10} fill={i < (product.rating || 5) ? "currentColor" : "none"} className={i < (product.rating || 5) ? "text-[#facc15]" : "text-gray-500 dark:text-[#7C94B0]"} />
+                                            <Star key={i} size={10} fill={i < (product.rating || 5) ? "currentColor" : "none"} className={i < (product.rating || 5) ? "text-[#facc15]" : "text-gray-500 dark:text-[#8A7B60]"} />
                                         ))}
                                     </div>
                                     <div className="flex items-center justify-between mt-1">
-                                        <span className="font-extrabold text-base" style={{color:'#A78BFA'}}>${Number(product.price).toFixed(2)}</span>
+                                        <span className="font-extrabold text-base" style={{color:'var(--kc-accent)'}}>${Number(product.price).toFixed(2)}</span>
                                         <button
                                             onClick={() => addToCart(product)}
                                             className="w-8 h-8 rounded-lg flex items-center justify-center transition-all"
                                             style={{
-                                                background: inCart ? 'linear-gradient(135deg,#8B5CF6,#6366F1)' : 'rgba(255,255,255,0.05)',
-                                                color: inCart ? 'white' : '#E2E8F0',
-                                                border: inCart ? 'none' : '1px solid rgba(139,92,246,0.3)',
-                                                boxShadow: inCart ? '0 0 12px rgba(139,92,246,0.4)' : 'none'
+                                                background: inCart ? 'linear-gradient(135deg,#C2571B,#A84813)' : 'rgba(255,255,255,0.05)',
+                                                color: inCart ? 'white' : '#EDE5D3',
+                                                border: inCart ? 'none' : '1px solid rgba(194,87,27,0.3)',
+                                                boxShadow: inCart ? '0 0 12px rgba(194,87,27,0.4)' : 'none'
                                             }}
-                                            onMouseEnter={!inCart ? e=>{e.currentTarget.style.background='linear-gradient(135deg,#8B5CF6,#6366F1)';e.currentTarget.style.border='none'} : undefined}
-                                            onMouseLeave={!inCart ? e=>{e.currentTarget.style.background='rgba(255,255,255,0.05)';e.currentTarget.style.border='1px solid rgba(139,92,246,0.3)'} : undefined}
+                                            onMouseEnter={!inCart ? e=>{e.currentTarget.style.background='linear-gradient(135deg,#C2571B,#A84813)';e.currentTarget.style.border='none'} : undefined}
+                                            onMouseLeave={!inCart ? e=>{e.currentTarget.style.background='rgba(255,255,255,0.05)';e.currentTarget.style.border='1px solid rgba(194,87,27,0.3)'} : undefined}
                                         >
                                             <ShoppingCart size={14} />
                                         </button>

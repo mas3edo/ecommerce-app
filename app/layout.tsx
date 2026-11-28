@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import RouteGuard from "./components/RouteGuard";
 import RouteChangeLoader from "./components/RouteChangeLoader";
 import { ThemeProvider } from "./components/ThemeProvider";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const display = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const body = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "TechFlow",
-  description: "Premium Tech Gadgets & Accessories",
+  title: "kairo.",
+  description: "kairo. - Tech that earns its keep. Laptops, audio & accessories.",
 };
 
 import { ToastContainer } from "react-toastify";
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${outfit.variable} ${jakarta.variable} antialiased bg-gray-50 text-gray-900 dark:bg-[#040608] dark:text-[#DFE6EE] transition-colors duration-300`}
+        className={`${display.variable} ${body.variable} antialiased bg-[#F5EFE3] text-[#1B1710] dark:bg-[#14100A] dark:text-[#EDE5D3] transition-colors duration-300`}
       >
         <ThemeProvider>
           <RouteChangeLoader />

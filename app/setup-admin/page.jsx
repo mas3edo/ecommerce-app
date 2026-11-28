@@ -37,7 +37,7 @@ export default function SetupAdminPage() {
             }
 
             // Check if already admin
-            if (user.user_metadata?.role === "admin") {
+            if (user.app_metadata?.role === "admin") {
                 setStatus("success");
                 setMessage("You are already an admin! Redirecting to admin dashboard...");
                 setTimeout(() => router.push("/admin"), 2000);
@@ -64,8 +64,8 @@ export default function SetupAdminPage() {
     }, [router]);
 
     return (
-        <div className="min-h-screen bg-[#0F172A] flex items-center justify-center p-6 font-['public-sans',sans-serif]">
-            <div className="bg-white dark:bg-[#0B0F15] rounded-3xl p-10 max-w-md w-full text-center shadow-2xl">
+        <div className="min-h-screen bg-[#2A2118] flex items-center justify-center p-6 font-['Inter',sans-serif]">
+            <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-10 max-w-md w-full text-center shadow-2xl">
                 {/* Icon */}
                 <div className="mb-6">
                     {status === "loading" || status === "checking" ? (
@@ -88,17 +88,17 @@ export default function SetupAdminPage() {
                     <h1 className="text-xl font-black text-gray-900 dark:text-white">Admin Setup</h1>
                 </div>
 
-                <p className="text-gray-500 dark:text-[#7C94B0] text-sm mb-6">
+                <p className="text-gray-500 dark:text-[#8A7B60] text-sm mb-6">
                     {status === "loading" || status === "checking"
                         ? "Verifying your identity..."
                         : message}
                 </p>
 
                 {user && (
-                    <div className="bg-white dark:bg-[#0f151c] rounded-xl px-4 py-3 text-left mb-6">
-                        <p className="text-xs text-gray-500 dark:text-[#7C94B0] font-semibold mb-1">Logged in as:</p>
+                    <div className="bg-white dark:bg-[#221C12] rounded-xl px-4 py-3 text-left mb-6">
+                        <p className="text-xs text-gray-500 dark:text-[#8A7B60] font-semibold mb-1">Logged in as:</p>
                         <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{user.email}</p>
-                        <p className="text-xs text-gray-500 dark:text-[#7C94B0] font-mono truncate">{user.id}</p>
+                        <p className="text-xs text-gray-500 dark:text-[#8A7B60] font-mono truncate">{user.id}</p>
                     </div>
                 )}
 
@@ -112,7 +112,7 @@ export default function SetupAdminPage() {
                 {(status === "error" || status === "wrong_user") && (
                     <button
                         onClick={() => router.push("/Home")}
-                        className="w-full py-3 bg-[#0F172A] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-500/100 transition-colors"
+                        className="w-full py-3 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-500/100 transition-colors"
                     >
                         Back to Home
                     </button>

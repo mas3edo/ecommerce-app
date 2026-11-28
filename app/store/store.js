@@ -67,7 +67,7 @@ export const useStore = create(
             clearOrders: () => set({ orders: [] }),
         }),
         {
-            name: 'techflow-storage', // name of the item in the local storage
+            name: 'kairo-storage', // name of the item in the local storage
         }
     )
 );

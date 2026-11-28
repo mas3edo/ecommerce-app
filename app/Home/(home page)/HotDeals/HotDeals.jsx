@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "../../../lib/data";
+import { fetchProducts } from "../../../lib/data";
 import { useStore } from "../../../store/store";
 import Link from "next/link";
 import { Zap, Timer, Heart, ShoppingCart, Star, ArrowRight } from "lucide-react";
@@ -33,10 +33,7 @@ export default function HotDeals() {
     useEffect(() => {
         const fetch = async () => {
             // Fetch any products — show first 4 as deals
-            const { data } = await supabase
-                .from("products")
-                .select("*")
-                .limit(4);
+            const data = (await fetchProducts()).slice(0, 4);
 
             if (data && data.length > 0) {
                 setDeals(data.map((p, i) => ({
@@ -101,26 +98,26 @@ export default function HotDeals() {
                 <div className="flex items-center gap-4 flex-wrap">
                     <div>
                         <div className="flex items-center gap-2 mb-1">
-                            <Zap size={20} style={{color:'#A78BFA'}} fill="currentColor" />
-                            <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'#F1F5F9',letterSpacing:'-0.03em',margin:0}}>Hot Deals</h2>
+                            <Zap size={20} style={{color:'var(--kc-accent)'}} fill="currentColor" />
+                            <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'var(--kc-ink)',letterSpacing:'-0.03em',margin:0}}>Hot Deals</h2>
                         </div>
-                        <p style={{color:'#64748B',fontSize:'0.9375rem',margin:0}}>Limited time offers — grab them before they're gone!</p>
+                        <p style={{color:'var(--kc-subtle)',fontSize:'0.9375rem',margin:0}}>Limited time offers — grab them before they're gone!</p>
                     </div>
 
                     {/* Countdown */}
-                    <div className="flex items-center gap-1.5 px-4 py-2 rounded-xl" style={{background:'linear-gradient(135deg,rgba(139,92,246,0.1),rgba(6,182,212,0.05))',border:'1px solid rgba(139,92,246,0.2)'}}>
-                        <Timer size={14} style={{color:'#06B6D4'}} className="shrink-0" />
+                    <div className="flex items-center gap-1.5 px-4 py-2 rounded-xl" style={{background:'linear-gradient(135deg,rgba(194,87,27,0.1),rgba(217,164,65,0.05))',border:'1px solid rgba(194,87,27,0.2)'}}>
+                        <Timer size={14} style={{color:'#D9A441'}} className="shrink-0" />
                         <span className="text-xs font-semibold text-slate-400 mr-1">Ends in</span>
                         {[pad(timeLeft.h), pad(timeLeft.m), pad(timeLeft.s)].map((v, i) => (
                             <span key={i} className="flex items-center gap-1">
-                                <span className="px-2 py-1 rounded-lg font-mono font-black text-sm text-gray-900 dark:text-white min-w-[32px] text-center" style={{background:'rgba(139,92,246,0.2)',boxShadow:'0 0 10px rgba(139,92,246,0.2)'}}>{v}</span>
-                                {i < 2 && <span style={{color:'#8B5CF6'}} className="font-black text-xs">:</span>}
+                                <span className="px-2 py-1 rounded-lg font-mono font-black text-sm text-gray-900 dark:text-white min-w-[32px] text-center" style={{background:'rgba(194,87,27,0.2)',boxShadow:'0 0 10px rgba(194,87,27,0.2)'}}>{v}</span>
+                                {i < 2 && <span style={{color:'var(--kc-accent)'}} className="font-black text-xs">:</span>}
                             </span>
                         ))}
                     </div>
                 </div>
 
-                <Link href="/Home/deals" style={{display:'flex',alignItems:'center',gap:'6px',color:'#8B5CF6',fontWeight:600,fontSize:'14px',textDecoration:'none'}} className="group shrink-0 hover:text-indigo-400 transition-colors">
+                <Link href="/Home/deals" style={{display:'flex',alignItems:'center',gap:'6px',color:'var(--kc-accent)',fontWeight:600,fontSize:'14px',textDecoration:'none'}} className="group shrink-0 hover:text-indigo-400 transition-colors">
                     View All Deals <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
             </div>
@@ -141,7 +138,7 @@ export default function HotDeals() {
                             <div key={product.id} className="group relative rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 glass-card">
                                 {/* Discount Badge */}
                                 {discount > 0 && (
-                                    <div className="absolute top-3 left-3 z-10 text-gray-900 dark:text-white text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm" style={{background:'linear-gradient(135deg,#8B5CF6,#6366F1)'}}>
+                                    <div className="absolute top-3 left-3 z-10 text-gray-900 dark:text-white text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm" style={{background:'linear-gradient(135deg,#C2571B,#A84813)'}}>
                                         -{discount}%
                                     </div>
                                 )}
@@ -150,14 +147,14 @@ export default function HotDeals() {
                                 <button
                                     onClick={(e) => { e.preventDefault(); toggleFavorite(product); }}
                                     className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition-all`}
-                                    style={{background: isFav ? 'linear-gradient(135deg,#EF4444,#B91C1C)' : 'rgba(255,255,255,0.05)',color: isFav ? 'white' : '#64748B',backdropFilter:'blur(4px)',border: isFav ? 'none' : '1px solid rgba(255,255,255,0.1)'}}
+                                    style={{background: isFav ? 'linear-gradient(135deg,#EF4444,#B91C1C)' : 'rgba(255,255,255,0.05)',color: isFav ? 'white' : '#8A7B60',backdropFilter:'blur(4px)',border: isFav ? 'none' : '1px solid rgba(255,255,255,0.1)'}}
                                 >
                                     <Heart size={14} fill={isFav ? "currentColor" : "none"} />
                                 </button>
 
                                 {/* Image */}
                                 <Link href={`/product/${product.id}`} className="block">
-                                    <div className="aspect-square flex items-center justify-center p-6 overflow-hidden" style={{background:'rgba(255,255,255,0.02)',borderBottom:'1px solid rgba(139,92,246,0.1)'}}>
+                                    <div className="aspect-square flex items-center justify-center p-6 overflow-hidden" style={{background:'rgba(255,255,255,0.02)',borderBottom:'1px solid rgba(194,87,27,0.1)'}}>
                                         <img
                                             src={product.image}
                                             alt={product.title}
@@ -172,18 +169,18 @@ export default function HotDeals() {
                                         {[...Array(5)].map((_, i) => (
                                             <Star key={i} size={12} fill={i < (product.rating || 5) ? "currentColor" : "none"} className={i < (product.rating || 5) ? "text-[#facc15]" : "text-gray-200"} />
                                         ))}
-                                        <span className="text-[11px] text-gray-500 dark:text-[#7C94B0] ml-1.5 font-medium">({product.reviews})</span>
+                                        <span className="text-[11px] text-gray-500 dark:text-[#8A7B60] ml-1.5 font-medium">({product.reviews})</span>
                                     </div>
 
                                     <Link href={`/product/${product.id}`} style={{textDecoration:'none'}}>
-                                        <h3 className="font-bold text-sm leading-tight mb-2 hover:text-indigo-400 transition-colors line-clamp-2" style={{color:'#F1F5F9',fontFamily:"'Space Grotesk',sans-serif"}}>{product.title}</h3>
+                                        <h3 className="font-bold text-sm leading-tight mb-2 hover:text-indigo-400 transition-colors line-clamp-2" style={{color:'var(--kc-ink)',fontFamily:"'Space Grotesk',sans-serif"}}>{product.title}</h3>
                                     </Link>
 
                                     {/* Price */}
                                     <div className="flex items-baseline gap-2 mb-3">
-                                        <span className="text-lg font-extrabold" style={{color:'#A78BFA'}}>${Number(product.price).toFixed(2)}</span>
+                                        <span className="text-lg font-extrabold" style={{color:'var(--kc-accent)'}}>${Number(product.price).toFixed(2)}</span>
                                         {product.originalPrice && (
-                                            <span className="text-xs text-gray-500 dark:text-[#7C94B0] line-through font-medium">${Number(product.originalPrice).toFixed(2)}</span>
+                                            <span className="text-xs text-gray-500 dark:text-[#8A7B60] line-through font-medium">${Number(product.originalPrice).toFixed(2)}</span>
                                         )}
                                     </div>
 
@@ -191,8 +188,8 @@ export default function HotDeals() {
                                     <button
                                         onClick={() => addToCart(product)}
                                         className="w-full py-2.5 text-gray-900 dark:text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 transition-all duration-200"
-                                        style={{background:'rgba(255,255,255,0.05)',border:'1px solid rgba(139,92,246,0.3)',fontFamily:"'Space Grotesk',sans-serif"}}
-                                        onMouseEnter={e=>{e.currentTarget.style.background='linear-gradient(135deg,#8B5CF6,#6366F1)';e.currentTarget.style.boxShadow='0 4px 16px rgba(139,92,246,0.4)'}}
+                                        style={{background:'rgba(255,255,255,0.05)',border:'1px solid rgba(194,87,27,0.3)',fontFamily:"'Space Grotesk',sans-serif"}}
+                                        onMouseEnter={e=>{e.currentTarget.style.background='linear-gradient(135deg,#C2571B,#A84813)';e.currentTarget.style.boxShadow='0 4px 16px rgba(194,87,27,0.4)'}}
                                         onMouseLeave={e=>{e.currentTarget.style.background='rgba(255,255,255,0.05)';e.currentTarget.style.boxShadow='none'}}
                                     >
                                         <ShoppingCart size={15} /> Add to Cart

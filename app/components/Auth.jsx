@@ -108,7 +108,7 @@ export default function AuthComponent() {
 
   return (
     <div className="min-h-screen bg-zinc-50 flex items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-5xl bg-white dark:bg-[#0B0F15] rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+      <div className="w-full max-w-5xl bg-white dark:bg-[#1B1710] rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
         {/* Left Panel */}
         <div className="relative w-full md:w-1/2 h-64 md:h-auto hidden md:block">
           <div
@@ -120,10 +120,10 @@ export default function AuthComponent() {
           ></div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10"></div>
           <div className="absolute inset-0 flex flex-col justify-end p-10 md:p-14 mb-4">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+            <h2 className="text-3xl font-bold text-[#FFFDF7] mb-3">
               Elevate Your Tech.
             </h2>
-            <p className="text-zinc-300 transform font-medium">
+            <p className="text-[#DACFB6] transform font-medium">
               Join the premier destination for next-generation gadgets and exclusive deals.
             </p>
           </div>
@@ -164,7 +164,7 @@ export default function AuthComponent() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email address"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
+                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
                   />
                 </div>
                 <div className="relative">
@@ -175,7 +175,7 @@ export default function AuthComponent() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
-                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
+                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -224,7 +224,7 @@ export default function AuthComponent() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Full Name"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
+                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
                   />
                 </div>
                 <div className="relative">
@@ -235,7 +235,7 @@ export default function AuthComponent() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email Address"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
+                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
                   />
                 </div>
                 <div className="relative">
@@ -246,7 +246,7 @@ export default function AuthComponent() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
-                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
+                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
                   />
                   <button
                     type="button"
@@ -264,7 +264,7 @@ export default function AuthComponent() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Confirm Password"
-                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#0B0F15] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
+                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
                   />
                 </div>
 

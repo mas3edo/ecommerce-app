@@ -2,19 +2,19 @@ import { Zap } from "lucide-react";
 
 export default function LoadingAnimation() {
     return (
-        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white dark:bg-[#0B0F15]/70 backdrop-blur-xl transition-all duration-500">
+        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white dark:bg-[#1B1710]/70 backdrop-blur-xl transition-all duration-500">
             {/* Animated Logo Container */}
             <div className="relative mb-8">
                 <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-2xl animate-pulse"></div>
-                <div className="relative bg-white dark:bg-[#0B0F15] p-6 rounded-[2.5rem] shadow-2xl border border-emerald-50/50">
-                    <Zap size={48} className="text-[#10B981] animate-bounce" fill="currentColor" />
+                <div className="relative bg-white dark:bg-[#1B1710] p-6 rounded-[2.5rem] shadow-2xl border border-emerald-50/50">
+                    <Zap size={48} className="text-[#C2571B] animate-bounce" fill="currentColor" />
                 </div>
             </div>
 
             {/* Brand & Progress Name */}
             <div className="text-center">
                 <div className="flex items-center justify-center gap-2 mb-4">
-                    <span className="text-2xl font-black text-[#0F172A] tracking-tighter uppercase italic">
+                    <span className="text-2xl font-black text-[#2A2118] tracking-tighter uppercase italic">
                         Tech<span className="text-emerald-400">Flow</span>
                     </span>
                 </div>

@@ -86,10 +86,10 @@ export default async function Trending() {
             {/* Header */}
             <div className="flex items-end justify-between mb-8">
                 <div>
-                    <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'#F1F5F9',letterSpacing:'-0.03em',marginBottom:'6px'}}>
+                    <h2 style={{fontFamily:"'Space Grotesk',sans-serif",fontSize:'1.875rem',fontWeight:700,color:'var(--kc-ink)',letterSpacing:'-0.03em',marginBottom:'6px'}}>
                         Trending Now
                     </h2>
-                    <p style={{color:'#64748B',fontSize:'0.9375rem'}}>Our most popular tech this week.</p>
+                    <p style={{color:'var(--kc-subtle)',fontSize:'0.9375rem'}}>Our most popular tech this week.</p>
                 </div>
             </div>
 
