@@ -1,295 +1,88 @@
 "use client";
-
 import React, { useState, useEffect } from "react";
-import { Mail, Lock, User, ArrowRight, AlertCircle, CheckCircle, Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../lib/data";
 
+const field = "w-full bg-transparent border-b-2 border-[var(--kc-ink)] py-3 outline-none text-[var(--kc-ink)] placeholder:text-[#8A7B60] focus:border-[#C2571B] transition-colors";
+
 export default function AuthComponent() {
   const router = useRouter();
-
-  // ✅ Redirect to Home if user already has a valid session
-  useEffect(() => {
-    const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        router.push("/Home");
-      }
-    };
-    checkSession();
-  }, [router]);
-
   const [view, setView] = useState("login");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: "", text: "" });
-
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const toggleView = (newView) => {
-    setView(newView);
-    setMessage({ type: "", text: "" });
-    setPassword("");
-    setConfirmPassword("");
-    setShowPassword(false);
-  };
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => { if (data?.session) router.push("/Home"); }).catch(() => {});
+  }, [router]);
+
+  const toggleView = (v) => { setView(v); setMessage({ type: "", text: "" }); setPassword(""); setConfirmPassword(""); setShowPassword(false); };
+  const noBackend = () => setMessage({ type: "error", text: "Accounts are offline in this demo. Continue as a guest to browse and check out." });
+  const offline = (m) => /offline/i.test(m || "");
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setMessage({ type: "", text: "" });
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error) {
-      setMessage({ type: "error", text: error.message });
-      setLoading(false);
-    } else {
-      setMessage({ type: "success", text: "Logged in successfully!" });
-      router.push("/Home");
-    }
+    if (!supabase) return noBackend();
+    setLoading(true); setMessage({ type: "", text: "" });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) { offline(error.message) ? noBackend() : setMessage({ type: "error", text: error.message }); }
+      else router.push("/Home");
+    } catch { setMessage({ type: "error", text: "Could not reach the server. Try again." }); }
+    setLoading(false);
   };
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setMessage({ type: "", text: "" });
-
-    if (!email || !password) {
-      setMessage({ type: "error", text: "Please enter both email and password." });
-      setLoading(false);
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setMessage({ type: "error", text: "Passwords do not match." });
-      setLoading(false);
-      return;
-    }
-
-    if (password.length < 6) {
-      setMessage({ type: "error", text: "Password must be at least 6 characters." });
-      setLoading(false);
-      return;
-    }
-
+    if (!supabase) return noBackend();
+    if (password !== confirmPassword) return setMessage({ type: "error", text: "Passwords do not match." });
+    if (password.length < 6) return setMessage({ type: "error", text: "Password must be at least 6 characters." });
+    setLoading(true); setMessage({ type: "", text: "" });
     try {
-      const { data, error } = await supabase.auth.signUp({
-        email: email,
-        password: password,
-      });
-
-      if (error) {
-        setMessage({ type: "error", text: error.message });
-        setLoading(false);
-        return;
-      }
-
-      if (data?.user && data.user.identities && data.user.identities.length === 0) {
-        setMessage({ type: "error", text: "This email is already registered. Please log in." });
-        setLoading(false);
-        return;
-      }
-
-      setMessage({ type: "success", text: "Account created successfully! 🎉 Please log in." });
-      // toggleView('login'); // يمكنك تفعيلها للتبديل التلقائي لشاشة الدخول
-    } catch (err) {
-      setMessage({ type: "error", text: "An unexpected error occurred. Please try again." });
-    } finally {
-      setLoading(false);
-    }
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
+      if (error) { offline(error.message) ? noBackend() : setMessage({ type: "error", text: error.message }); }
+      else if (data?.user?.identities?.length === 0) setMessage({ type: "error", text: "This email is already registered. Please log in." });
+      else setMessage({ type: "success", text: "Account created. Check your email, then log in." });
+    } catch { setMessage({ type: "error", text: "Could not reach the server. Try again." }); }
+    setLoading(false);
   };
 
+  const login = view === "login";
   return (
-    <div className="min-h-screen bg-zinc-50 flex items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-5xl bg-white dark:bg-[#1B1710] rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
-        {/* Left Panel */}
-        <div className="relative w-full md:w-1/2 h-64 md:h-auto hidden md:block">
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80')",
-            }}
-          ></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10"></div>
-          <div className="absolute inset-0 flex flex-col justify-end p-10 md:p-14 mb-4">
-            <h2 className="text-3xl font-bold text-[#FFFDF7] mb-3">
-              Elevate Your Tech.
-            </h2>
-            <p className="text-[#DACFB6] transform font-medium">
-              Join the premier destination for next-generation gadgets and exclusive deals.
-            </p>
-          </div>
+    <div className="min-h-screen grid lg:grid-cols-2 bg-[#F5EFE3] dark:bg-[#14100A] text-[var(--kc-ink)]">
+      <div className="hidden lg:flex flex-col justify-between bg-[#1B1710] text-[#F5EFE3] p-12 relative overflow-hidden">
+        <Link href="/Home" className="font-['Space_Grotesk'] text-4xl font-bold tracking-[-0.06em] no-underline text-[#F5EFE3]">kairo<span className="text-[#C2571B]">.</span></Link>
+        <div>
+          <p className="k-eyebrow !text-[#D9A441] mb-4">Members</p>
+          <p className="font-['Space_Grotesk'] font-bold leading-[0.95] tracking-[-0.045em]" style={{ fontSize: "clamp(3rem,5vw,5rem)" }}>Your gear.<br />Your orders.<br /><span className="text-[#C2571B] italic font-medium">One place.</span></p>
         </div>
-
-        {/* Right Panel */}
-        <div className="w-full md:w-1/2 p-8 sm:p-12 md:p-16 flex flex-col justify-center">
-          
-          {/* Message Alert */}
-          <div className="min-h-[3rem] mb-4">
-            {message.text && (
-              <div className={`p-3 rounded-xl flex items-center text-sm ${message.type === 'error' ? 'bg-red-500/10 text-red-600' : 'bg-green-50 text-green-600'}`}>
-                {message.type === 'error' ? (
-                  <AlertCircle className="w-5 h-5 mr-2 shrink-0" />
-                ) : (
-                  <CheckCircle className="w-5 h-5 mr-2 shrink-0" />
-                )}
-                <span>{message.text}</span>
-              </div>
-            )}
+        <p className="text-xs text-[#8A7B60] tracking-widest uppercase">Free shipping over $99</p>
+        <div className="absolute -right-24 -bottom-24 w-80 h-80 rounded-full border-[40px] border-[#C2571B]/30" />
+      </div>
+      <div className="flex flex-col justify-center px-6 sm:px-14 py-14 max-w-xl w-full mx-auto">
+        <Link href="/Home" className="lg:hidden font-['Space_Grotesk'] text-3xl font-bold tracking-[-0.06em] no-underline text-[var(--kc-ink)] mb-10">kairo<span className="text-[#C2571B]">.</span></Link>
+        <p className="k-eyebrow mb-3">{login ? "Sign in" : "Create account"}</p>
+        <h1 className="font-['Space_Grotesk'] text-5xl font-bold tracking-[-0.045em] leading-none mb-8">{login ? "Welcome back." : "Join kairo."}</h1>
+        {message.text && <div className={`mb-6 p-3 text-sm border-2 ${message.type === "error" ? "border-[#C2571B] text-[#A84813] dark:text-[#DF9C6C]" : "border-[var(--kc-ink)]"}`}>{message.text}</div>}
+        <form onSubmit={login ? handleLogin : handleRegister} className="space-y-6">
+          {!login && <input className={field} type="text" required value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Full name" />}
+          <input className={field} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+          <div className="relative">
+            <input className={field} type={showPassword ? "text" : "password"} required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" />
+            <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ borderRadius: 0 }} className="absolute right-0 top-1/2 -translate-y-1/2 text-[#8A7B60]">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
           </div>
-
-          {view === "login" ? (
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <h1 className="text-3xl font-bold text-black dark:text-white mb-2">
-                Welcome Back
-              </h1>
-              <p className="text-zinc-500 mb-8">
-                Enter your email and password to access your account.
-              </p>
-
-              <form onSubmit={handleLogin} className="space-y-5">
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email address"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
-                  />
-                </div>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Password"
-                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
-                  >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-black text-white dark:bg-white dark:text-black py-3 rounded-xl font-medium hover:bg-zinc-800 transition-colors flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? "Logging in..." : "Log In"}
-                  {!loading && <ArrowRight className="ml-2 w-4 h-4" />}
-                </button>
-              </form>
-
-              <p className="mt-8 text-center text-zinc-600">
-                Don't have an account?{" "}
-                <button
-                  type="button"
-                  onClick={() => toggleView("register")}
-                  className="text-emerald-400 font-semibold hover:text-indigo-700 transition-colors"
-                >
-                  Sign up
-                </button>
-              </p>
-            </div>
-          ) : (
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <h1 className="text-3xl font-bold text-black dark:text-white mb-2">
-                Create an Account
-              </h1>
-              <p className="text-zinc-500 mb-8">
-                Join us to get the best tech deals.
-              </p>
-
-              <form onSubmit={handleRegister} className="space-y-4">
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Full Name"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
-                  />
-                </div>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email Address"
-                    className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
-                  />
-                </div>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Password"
-                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 transition-colors"
-                  >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Confirm Password"
-                    className="w-full pl-10 pr-10 py-3 bg-white dark:bg-[#1B1710] text-gray-900 dark:text-white border border-zinc-200 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none transition-all placeholder:text-zinc-400"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-black text-white dark:bg-white dark:text-black py-3 mt-2 rounded-xl font-medium hover:bg-zinc-800 transition-colors flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? "Creating..." : "Create Account"}
-                </button>
-              </form>
-
-              <p className="mt-8 text-center text-zinc-600">
-                Already have an account?{" "}
-                <button
-                  type="button"
-                  onClick={() => toggleView("login")}
-                  className="text-emerald-400 font-semibold hover:text-indigo-700 transition-colors"
-                >
-                  Log in
-                </button>
-              </p>
-            </div>
-          )}
-        </div>
+          {!login && <input className={field} type="password" required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm password" />}
+          <button type="submit" disabled={loading} className="k-btn w-full justify-center">{loading ? "One moment..." : login ? "Sign in" : "Create account"} <ArrowRight size={16} /></button>
+        </form>
+        <p className="mt-8 text-sm text-[#665A45] dark:text-[#B3A488]">{login ? "New here? " : "Already a member? "}<button type="button" onClick={() => toggleView(login ? "register" : "login")} style={{ borderRadius: 0 }} className="font-semibold text-[#C2571B] underline">{login ? "Create an account" : "Sign in"}</button></p>
+        <Link href="/Home" className="mt-4 text-xs uppercase tracking-widest text-[var(--kc-ink)] no-underline hover:text-[#C2571B]">Or continue as guest →</Link>
       </div>
     </div>
   );

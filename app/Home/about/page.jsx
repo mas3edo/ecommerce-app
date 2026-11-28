@@ -1,51 +1,20 @@
-import Link from 'next/link';
-import { ArrowLeft, Zap } from 'lucide-react';
+import Link from "next/link";
 
-export default function AboutPage() {
+export default function About() {
+    const vals = [["01", "Tested first", "Nothing gets a page until someone here has used it for a week."], ["02", "Fewer, better", "We stock what we would buy. The rest is noise."], ["03", "Honest pricing", "Real discounts, no fake anchors, free shipping over $99."]];
     return (
-        <div className="bg-white dark:bg-[#1B1710] font-['Inter',sans-serif]">
-            {/* Main Content */}
-            <main className="max-w-4xl mx-auto w-full px-6 py-16 md:py-24 animate-[fadeIn_0.5s_ease-out]">
-                <div className="text-center mb-16 px-4">
-                    <h1 className="text-4xl md:text-5xl font-extrabold text-[#2A2118] tracking-tight mb-6">
-                        About kairo
-                    </h1>
-                    <p className="text-lg md:text-xl text-[#8A7B60] max-w-2xl mx-auto leading-relaxed">
-                        We are passionate about delivering the most innovative and high-quality premium tech gadgets directly to you.
-                    </p>
+        <main className="text-[var(--kc-ink)]">
+            <section className="max-w-7xl mx-auto px-5 pt-14 pb-16 border-b-2 border-[var(--kc-ink)]">
+                <p className="k-eyebrow mb-5">Our story</p>
+                <h1 className="font-['Space_Grotesk'] font-bold tracking-[-0.05em] leading-[0.92] max-w-5xl" style={{ fontSize: "clamp(2.8rem,8vw,7rem)" }}>We sell tech we would <span className="text-[#C2571B] italic font-medium">actually</span> keep.</h1>
+            </section>
+            <section className="max-w-7xl mx-auto px-5 py-16 grid lg:grid-cols-12 gap-10">
+                <p className="lg:col-span-5 text-xl leading-relaxed">kairo. started in 2026 with one rule: if we would not use it ourselves, it does not go in the shop. No filler catalogs, no hype cycles.</p>
+                <div className="lg:col-span-7 grid sm:grid-cols-3 gap-5">
+                    {vals.map(([n, t, d]) => (<div key={n} className="k-card p-5"><p className="k-mono text-[#C2571B] font-bold mb-6">{n}</p><p className="font-['Space_Grotesk'] text-xl font-semibold mb-2">{t}</p><p className="text-sm text-[#665A45] dark:text-[#B3A488]">{d}</p></div>))}
                 </div>
-
-                <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-8 md:p-12 shadow-lg shadow-gray-200/40 border border-gray-200 dark:border-white/5">
-                    <div className="space-y-8 text-[#665A45] leading-relaxed text-base md:text-lg">
-                        <p>
-                            Founded in 2026, kairo started with a simple vision: to bridge the gap between cutting-edge technology and everyday consumers. We believe that premium tech shouldn't be a luxury, but an accessible tool that empowers you to live better, work smarter, and play harder.
-                        </p>
-                        <p>
-                            Our expertly curated selection features only the highest-rated devices, rigorously tested by our team of hardware enthusiasts. From industry-leading smartphones and high-performance laptops to immersive audio gear, every product in our catalog embodies quality and innovation.
-                        </p>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-10 bg-emerald-50 rounded-2xl p-6 md:p-8 border border-emerald-100/50">
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Our Mission</h3>
-                                <p className="text-sm leading-relaxed">To provide seamless access to top-tier technology, paired with unmatched customer support and transparent pricing.</p>
-                            </div>
-                            <div>
-                                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">Our Promise</h3>
-                                <p className="text-sm leading-relaxed">We stand behind every gadget we sell. With 30-day hassle-free returns and comprehensive warranty coverage, your satisfaction is our priority.</p>
-                            </div>
-                        </div>
-                        <p>
-                            Thank you for choosing kairo. Whether you're upgrading your home office, building the ultimate gaming setup, or simply looking for the next best smartphone, we are here to power your digital life.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="mt-16 flex flex-col items-center">
-                    <div className="w-16 h-1 bg-emerald-500 rounded-full mb-8"></div>
-                    <Link href="/Home" className="inline-block px-10 py-4 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl shadow-[0_8px_30px_rgba(15,23,42,0.2)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(15,23,42,0.3)] hover:bg-[#1e293b]">
-                        Explore Our Products
-                    </Link>
-                </div>
-            </main>
-        </div>
+            </section>
+            <section className="bg-[#1B1710] text-[#F5EFE3] text-center py-16"><Link href="/Home" className="k-btn !bg-[#C2571B] !border-[#C2571B] !text-[#FFFDF7]">Start shopping</Link></section>
+        </main>
     );
 }

@@ -21,10 +21,34 @@ export function getSupabase() {
 
 // Kept for existing imports (auth pages, admin, checkout, profile).
 // May be null when env is missing - callers already handle errors.
-export const supabase = getSupabase();
+const OFFLINE = { message: "Backend offline (demo mode)" };
+function makeOfflineClient() {
+    // Chainable no-op: any .from().select().eq()... resolves to an error
+    // result instead of throwing, so pages degrade instead of crashing.
+    const result = { data: null, error: OFFLINE, count: 0 };
+    const chain = new Proxy(function () {}, {
+        get: (_t, prop) => (prop === "then" ? (res) => res(result) : chain),
+        apply: () => chain,
+    });
+    return {
+        from: () => chain,
+        rpc: () => chain,
+        auth: {
+            getUser: async () => ({ data: { user: null }, error: OFFLINE }),
+            getSession: async () => ({ data: { session: null }, error: null }),
+            signInWithPassword: async () => ({ data: null, error: OFFLINE }),
+            signUp: async () => ({ data: null, error: OFFLINE }),
+            signOut: async () => ({ error: null }),
+            onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+        },
+    };
+}
+
+const _real = getSupabase();
+export const supabase = _real || makeOfflineClient();
 
 export function isBackendConfigured() {
-    return Boolean(supabase);
+    return Boolean(_real);
 }
 
 // Race a promise against a timeout so a dead/paused project fails

@@ -1,162 +1,23 @@
-// app/support/page.jsx
-import Link from 'next/link';
-import { ArrowLeft, Zap, Phone, Mail, MessageSquare, MapPin, Clock, FileText } from 'lucide-react';
+import { Phone, Mail, MessageSquare, Clock } from "lucide-react";
 
 export default function SupportPage() {
+    const faqs = [["Where is my order?", "Orders ship within 24 hours. You get a tracking link by email as soon as it leaves."], ["How do returns work?", "30 days, any reason. Start a return from your profile and print the label."], ["Is there a warranty?", "Every product has a 2-year warranty through kairo."], ["Which payments do you take?", "All major cards. This demo store does not charge real money."]];
     return (
-        <div className="min-h-[70vh] bg-white dark:bg-[#221C12] flex flex-col font-['Inter',sans-serif]">
-            <main className="flex-1 w-full">
-                {/* Hero Section */}
-                <div className="bg-[#2A2118] py-20 px-6 relative overflow-hidden">
-                    {/* Abstract background blobs */}
-                    <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-                    <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-                    
-                    <div className="max-w-4xl mx-auto text-center relative z-10">
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-[#FFFDF7] mb-5 tracking-tight">
-                            How can we help you today?
-                        </h1>
-                        <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                            Whether you have a question about our products, need help with an order, or just want to say hello, our team is ready to assist you round the clock.
-                        </p>
-                    </div>
+        <main className="text-[var(--kc-ink)] max-w-7xl mx-auto px-5 py-12">
+            <div className="grid lg:grid-cols-12 gap-10 border-b-2 border-[var(--kc-ink)] pb-12 mb-12">
+                <h1 className="lg:col-span-7 font-['Space_Grotesk'] font-bold tracking-[-0.05em] leading-[0.9]" style={{ fontSize: "clamp(3rem,8vw,7rem)" }}>Help,<br />from humans<span className="text-[#C2571B]">.</span></h1>
+                <div className="lg:col-span-5 space-y-3 self-end">
+                    {[[Mail, "support@kairo.store", "Reply within a day"], [Phone, "+1 (800) 123-4567", "Mon to Sun, 9 to 9"], [MessageSquare, "Live chat", "Average wait 2 minutes"]].map(([I, t, d]) => (
+                        <div key={t} className="flex items-center gap-4 border-2 border-[var(--kc-ink)] p-4"><I className="text-[#C2571B]" size={22} /><div><p className="font-semibold">{t}</p><p className="text-xs text-[#8A7B60] flex items-center gap-1"><Clock size={11} />{d}</p></div></div>
+                    ))}
                 </div>
-
-                {/* Contact Cards Grid */}
-                <div className="max-w-7xl mx-auto px-6 -mt-10 relative z-20 mb-20">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {/* Phone */}
-                        <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-8 shadow-xl shadow-gray-200/50 border border-gray-200 dark:border-white/5 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-                            <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                                <Phone size={28} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Call Us</h3>
-                            <p className="text-slate-500 text-sm mb-6 flex-1">Speak directly to our support agents. We're available 24/7 for urgent inquiries.</p>
-                            <a href="tel:+18001234567" className="text-2xl font-black text-[#2A2118] hover:text-emerald-400 transition-colors">
-                                +1 (800) 123-4567
-                            </a>
-                        </div>
-
-                        {/* Email */}
-                        <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-8 shadow-xl shadow-gray-200/50 border border-gray-200 dark:border-white/5 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-                            <div className="w-16 h-16 bg-emerald-50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                                <Mail size={28} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Email Us</h3>
-                            <p className="text-slate-500 text-sm mb-6 flex-1">Drop us a line anytime. We typically respond within 2-4 business hours.</p>
-                            <a href="mailto:support@kairo.store" className="text-xl font-bold text-[#2A2118] hover:text-emerald-400 transition-colors">
-                                support@kairo.store
-                            </a>
-                        </div>
-
-                        {/* Chat */}
-                        <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-8 shadow-xl shadow-gray-200/50 border border-gray-200 dark:border-white/5 flex flex-col items-center text-center transition-transform hover:-translate-y-1">
-                            <div className="w-16 h-16 bg-green-50 text-green-500 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                                <MessageSquare size={28} strokeWidth={2} />
-                            </div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Live Chat</h3>
-                            <p className="text-slate-500 text-sm mb-6 flex-1">Need a quick answer? Chat with our bot or a live human agent instantly.</p>
-                            <button className="px-6 py-3 bg-[#1B1710] text-[#FFFDF7] font-bold rounded-xl hover:bg-[#C2571B] w-full transition-colors shadow-md">
-                                Start Chat
-                            </button>
-                        </div>
-                    </div>
+            </div>
+            <div className="grid lg:grid-cols-12 gap-10">
+                <div className="lg:col-span-5"><p className="k-eyebrow mb-3">FAQ</p><h2 className="font-['Space_Grotesk'] text-4xl font-bold tracking-[-0.04em]">Quick answers</h2></div>
+                <div className="lg:col-span-7 border-t-2 border-[var(--kc-ink)]">
+                    {faqs.map(([q, a]) => (<details key={q} className="group border-b border-[var(--kc-ink)]/30 py-5"><summary className="cursor-pointer font-['Space_Grotesk'] text-xl font-semibold list-none flex justify-between">{q}<span className="text-[#C2571B] group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary><p className="mt-3 text-[#665A45] dark:text-[#B3A488] max-w-xl">{a}</p></details>))}
                 </div>
-
-                {/* FAQ & Form Section */}
-                <div className="max-w-7xl mx-auto px-6 pb-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
-                    {/* Office Info */}
-                    <div>
-                        <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-8">More Information</h2>
-                        
-                        <div className="space-y-6">
-                            <div className="flex gap-4 items-start">
-                                <div className="w-12 h-12 bg-gray-100 text-gray-600 dark:text-[#AABDD1] rounded-xl flex items-center justify-center shrink-0">
-                                    <MapPin size={24} />
-                                </div>
-                                <div>
-                                    <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Corporate Headquarters</h4>
-                                    <p className="text-slate-500 leading-relaxed">
-                                        123 Innovation Drive, Silicon Valley<br/>
-                                        San Francisco, CA 94107<br/>
-                                        United States
-                                    </p>
-                                </div>
-                            </div>
-                            
-                            <div className="flex gap-4 items-start">
-                                <div className="w-12 h-12 bg-gray-100 text-gray-600 dark:text-[#AABDD1] rounded-xl flex items-center justify-center shrink-0">
-                                    <Clock size={24} />
-                                </div>
-                                <div>
-                                    <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Business Hours</h4>
-                                    <p className="text-slate-500 leading-relaxed">
-                                        Monday - Friday: 9:00 AM - 8:00 PM (PST)<br/>
-                                        Saturday: 10:00 AM - 4:00 PM (PST)<br/>
-                                        Sunday: Closed
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex gap-4 items-start pt-4 border-t border-gray-200 dark:border-white/10">
-                                <div className="w-12 h-12 bg-emerald-50 text-emerald-400 rounded-xl flex items-center justify-center shrink-0">
-                                    <FileText size={24} />
-                                </div>
-                                <div>
-                                    <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Need to return an item?</h4>
-                                    <p className="text-slate-500 leading-relaxed mb-3">
-                                        Check out our hassle-free returns policy and initiate a return process online.
-                                    </p>
-                                    <Link href="#" className="text-emerald-400 font-bold hover:underline flex items-center gap-1 w-max">
-                                        View Return Policy <ArrowLeft size={14} className="rotate-180" />
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Contact Form */}
-                    <div className="bg-white dark:bg-[#1B1710] rounded-3xl p-8 shadow-sm border border-gray-200 dark:border-white/5">
-                        <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-6">Send us a message</h2>
-                        <form className="space-y-5">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div className="space-y-1.5 flex flex-col">
-                                    <label className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3]">First Name</label>
-                                    <input type="text" className="px-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-xl outline-none focus:border-emerald-400 focus:bg-white dark:bg-[#1B1710] transition-colors" placeholder="John" />
-                                </div>
-                                <div className="space-y-1.5 flex flex-col">
-                                    <label className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3]">Last Name</label>
-                                    <input type="text" className="px-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-xl outline-none focus:border-emerald-400 focus:bg-white dark:bg-[#1B1710] transition-colors" placeholder="Doe" />
-                                </div>
-                            </div>
-                            
-                            <div className="space-y-1.5 flex flex-col">
-                                <label className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3]">Email Address</label>
-                                <input type="email" className="px-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-xl outline-none focus:border-emerald-400 focus:bg-white dark:bg-[#1B1710] transition-colors" placeholder="johndoe@example.com" />
-                            </div>
-
-                            <div className="space-y-1.5 flex flex-col relative">
-                                <label className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3]">Subject</label>
-                                <select className="px-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-xl outline-none focus:border-emerald-400 focus:bg-white dark:bg-[#1B1710] transition-colors appearance-none text-gray-700 dark:text-[#EDE5D3] font-medium">
-                                    <option>Order Inquiry</option>
-                                    <option>Product Support</option>
-                                    <option>Returns & Refunds</option>
-                                    <option>Other</option>
-                                </select>
-                            </div>
-
-                            <div className="space-y-1.5 flex flex-col">
-                                <label className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3]">Message</label>
-                                <textarea rows="4" className="px-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/10 rounded-xl outline-none focus:border-emerald-400 focus:bg-white dark:bg-[#1B1710] transition-colors resize-none" placeholder="How can we help you?"></textarea>
-                            </div>
-
-                            <button type="button" className="w-full mt-2 py-4 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/30">
-                                Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </main>
-        </div>
+            </div>
+        </main>
     );
 }

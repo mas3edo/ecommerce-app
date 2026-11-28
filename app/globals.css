@@ -223,7 +223,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ══ Buttons Global Style ═══════════════════════════════ */
 button {
-  border-radius: 12px !important;
+  border-radius: 0 !important;
   transition: all 0.25s ease;
 }
 
@@ -283,3 +283,23 @@ button {
 @media (max-width: 480px) {
   .Toastify__toast-container { width: 90vw !important; left: 50% !important; transform: translateX(-50%) !important; top: 16px !important; }
 }
+
+/* ══ kairo. editorial system ════════════════════════════ */
+.k-rule { border-top: 2px solid var(--kc-ink); }
+.k-eyebrow { font-family: 'Space Grotesk', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--kc-accent); font-weight: 600; }
+.k-mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-variant-numeric: tabular-nums; }
+.k-btn { white-space:nowrap; display:inline-flex; align-items:center; gap:10px; padding:14px 24px; background:var(--kc-ink); color:var(--kc-bg-inv); font-weight:600; font-size:13px; letter-spacing:.12em; text-transform:uppercase; border:2px solid var(--kc-ink); text-decoration:none; transition: transform .15s, box-shadow .15s, background .15s; border-radius:0 !important; cursor:pointer; }
+.k-btn:hover { transform: translate(-3px,-3px); box-shadow: 4px 4px 0 var(--kc-accent); }
+.k-btn-ghost { background:transparent; color:var(--kc-ink); }
+.k-btn-ghost:hover { background: var(--kc-ink); color: var(--kc-bg-inv); box-shadow:none; transform:none; }
+.k-card { background: #FFFDF7; border: 2px solid var(--kc-ink); transition: transform .2s, box-shadow .2s; border-radius:0; }
+.dark .k-card { background: #1B1710; }
+.k-card:hover { transform: translate(-4px,-4px); box-shadow: 6px 6px 0 var(--kc-accent-hard); }
+:root { --kc-bg-inv:#F5EFE3; --kc-accent-hard:#C2571B; }
+.dark { --kc-bg-inv:#14100A; --kc-accent-hard:#D9A441; }
+@keyframes kmarquee { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+.k-marquee { display:flex; width:max-content; animation: kmarquee 38s linear infinite; }
+@keyframes kreveal { from { opacity:0; transform: translateY(24px);} to {opacity:1; transform:none;} }
+.k-reveal { animation: kreveal .7s cubic-bezier(.2,.7,.2,1) both; }
+.k-d1{animation-delay:.08s}.k-d2{animation-delay:.16s}.k-d3{animation-delay:.24s}
+.float-anim { animation: none !important; }

@@ -3,7 +3,7 @@ import { useState, useMemo } from "react";
 import { Heart, ShoppingCart, Star, SlidersHorizontal } from "lucide-react";
 import FilterSidebar from "../../components/FilterSidebar/FilterSidebar";
 import { useStore } from "../../store/store";
-import Link from "next/link";
+import ProductCard from "../../components/ui/ProductCard";
 
 // Helper component for star ratings
 const StarRating = ({ rating, count }) => {
@@ -74,24 +74,13 @@ export default function CategoryContent({ initialProducts, displayCategory }) {
     }, [initialProducts, selectedBrands, priceRange, selectedRam, selectedStorage, minRating]);
 
     return (
-        <div className="max-w-7xl mx-auto px-6 py-10 font-['Inter',sans-serif]">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className="max-w-7xl mx-auto px-5 py-10 text-[var(--kc-ink)]">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b-2 border-[var(--kc-ink)] pb-6">
                 <div>
-                    <h1 className="text-4xl font-black text-[#2A2118] mb-3 tracking-tight uppercase">
-                        {displayCategory} <span className="text-emerald-400">Collection</span>
-                    </h1>
-                    <p className="text-[#8A7B60] text-lg font-medium">Explore our premium selection of {displayCategory.toLowerCase()} hardware.</p>
+                    <p className="k-eyebrow mb-3">Collection / {filteredProducts.length} items</p>
+                    <h1 className="font-['Space_Grotesk'] font-bold tracking-[-0.05em] leading-[0.9]" style={{fontSize:'clamp(3rem,8vw,6.5rem)'}}>{displayCategory}<span className="text-[#C2571B]">.</span></h1>
                 </div>
-                
-                {/* Mobile Filter Toggle */}
-                <button 
-                    onClick={() => setIsFilterOpen(true)}
-                    className="lg:hidden flex items-center justify-center gap-3 px-6 py-4 bg-white dark:bg-[#1B1710] border-2 border-gray-200 rounded-2xl font-black text-[#2A2118] hover:border-emerald-200 transition-all shadow-sm active:scale-95"
-                >
-                    <SlidersHorizontal size={20} className="text-emerald-400" />
-                    <span className="uppercase tracking-widest text-xs">Filter Products</span>
-                    <span className="bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded-lg text-[10px] ml-1">{filteredProducts.length}</span>
-                </button>
+                <div className="lg:hidden"><button onClick={() => setIsFilterOpen(true)} className="k-btn k-btn-ghost"><SlidersHorizontal size={16} /> Filter ({filteredProducts.length})</button></div>
             </div>
 
             <div className="flex flex-col lg:flex-row gap-12 items-start">
@@ -116,78 +105,11 @@ export default function CategoryContent({ initialProducts, displayCategory }) {
 
                 <div className="flex-1 w-full">
                     {filteredProducts.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                            {filteredProducts.map((product) => {
-                                const isFavorite = favorites.some((fav) => fav.id === product.id);
-                                const inCart = cart.some((item) => item.id === product.id);
-
-                                return (
-                                    <Link
-                                        href={`/product/${product.id}`}
-                                        key={product.id}
-                                        className="group flex flex-col bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 p-4 transition-all duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1 hover:border-emerald-100 relative cursor-pointer block"
-                                    >
-                                        <div className="relative w-full aspect-square bg-white dark:bg-[#221C12] rounded-xl mb-5 overflow-hidden flex items-center justify-center mix-blend-multiply">
-                                            {(product.isHotDeal || product.originalPrice) && (
-                                                <div className="absolute top-3 left-3 z-10 bg-[#f97316] text-gray-900 dark:text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm tracking-wide">
-                                                    HOT DEAL
-                                                </div>
-                                            )}
-
-                                            <button
-                                                onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(product); }}
-                                                className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full shadow-sm flex items-center justify-center transition-all ${isFavorite ? 'bg-red-500/10 text-red-500' : 'bg-white dark:bg-[#1B1710]/90 backdrop-blur-sm text-gray-500 dark:text-[#8A7B60] hover:text-red-500 hover:bg-white dark:bg-[#1B1710]'}`}
-                                            >
-                                                <Heart size={16} strokeWidth={2} fill={isFavorite ? "currentColor" : "none"} />
-                                            </button>
-
-                                            <img
-                                                src={product.image}
-                                                alt={product.title}
-                                                className="w-[85%] h-[85%] object-contain mix-blend-darken transition-transform duration-500 group-hover:scale-105"
-                                            />
-                                        </div>
-
-                                        <div className="flex flex-col flex-grow">
-                                            <StarRating rating={product.rating} count={product.reviews} />
-
-                                            <h3 className="text-[#2A2118] font-bold text-[17px] mb-1.5 leading-tight truncate">
-                                                {product.title}
-                                            </h3>
-
-                                            <p className="text-[#8A7B60] text-sm leading-relaxed line-clamp-2 mb-6">
-                                                {product.description}
-                                            </p>
-
-                                            <div className="flex items-center justify-between mt-auto">
-                                                <div className="flex flex-col">
-                                                    <div className="flex items-baseline gap-2">
-                                                        <span className="text-xl font-extrabold text-[#C2571B]">
-                                                            ${Number(product.price).toFixed(2)}
-                                                        </span>
-                                                    </div>
-                                                    {product.originalPrice && (
-                                                        <span className="text-xs text-[#94a3b8] line-through font-medium">
-                                                            ${Number(product.originalPrice).toFixed(2)}
-                                                        </span>
-                                                    )}
-                                                </div>
-
-                                                <button
-                                                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); addToCart(product); }}
-                                                    className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 relative overflow-hidden group/btn ${inCart ? 'bg-[#C2571B] text-gray-900 dark:text-white hover:bg-[#059669] hover:shadow-emerald-500/30' : 'bg-[#2A2118] text-gray-900 dark:text-white hover:bg-[#1e293b] hover:shadow-lg'}`}
-                                                >
-                                                    <ShoppingCart size={18} className="relative z-10 transition-transform duration-300 group-hover/btn:scale-110" />
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </Link>
-                                );
-                            })}
+                        <div className="grid grid-cols-2 xl:grid-cols-3 gap-5">
+                            {filteredProducts.map((product, i) => <ProductCard key={product.id} product={product} index={i} />)}
                         </div>
                     ) : (
-                        <div className="flex items-center justify-center h-48 bg-white dark:bg-[#221C12] rounded-2xl border border-gray-200 dark:border-white/5">
-                            <p className="text-gray-500 dark:text-[#8A7B60] font-medium">No products match the selected filters.</p>
+                        <div className="flex items-center justify-center h-48 border-2 border-dashed border-[var(--kc-ink)]/40"><p className="text-[#8A7B60]">No products match the selected filters.</p>
                         </div>
                     )}
                 </div>
