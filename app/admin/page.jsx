@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/data";
+import { supabase, isBackendConfigured } from "../lib/data";
+import { SEED_PRODUCTS } from "../lib/seed";
+import { useStore } from "../store/store";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -40,6 +42,13 @@ export default function AdminDashboard() {
   // Auth Check — allow hardcoded admin ID OR role=admin metadata
   useEffect(() => {
     const check = async () => {
+      if (!isBackendConfigured()) {
+        // Demo mode: no real data to protect, open the dashboard on the bundled catalog
+        setUser({ id: "demo", email: "demo@kairo.demo" });
+        setIsAdmin(true);
+        setCheckingAuth(false);
+        return;
+      }
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.replace("/"); return; }
       setUser(user);
@@ -71,6 +80,7 @@ export default function AdminDashboard() {
 
   const fetchProducts = async () => {
     setLoadingProducts(true);
+    if (!isBackendConfigured()) { setProducts(SEED_PRODUCTS.map((p) => ({ ...p, name: p.title, image_url: p.image }))); setLoadingProducts(false); return; }
     const { data } = await supabase.from("products").select("*").order("id", { ascending: false });
     if (data) setProducts(data);
     setLoadingProducts(false);
@@ -78,6 +88,7 @@ export default function AdminDashboard() {
 
   const fetchOrders = async () => {
     setLoadingOrders(true);
+    if (!isBackendConfigured()) { setOrders(useStore.getState().orders || []); setLoadingOrders(false); return; }
     const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
     if (data) setOrders(data);
     setLoadingOrders(false);
@@ -168,8 +179,8 @@ export default function AdminDashboard() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#221C12] flex items-center justify-center flex-col gap-4">
-        <div className="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#F5EFE3] dark:bg-[#221C12] flex items-center justify-center flex-col gap-4">
+        <div className="w-10 h-10 border-4 border-emerald-400 border-t-transparent rounded-none animate-spin" />
         <p className="text-gray-500 dark:text-[#8A7B60] font-medium">Verifying admin access...</p>
       </div>
     );
@@ -178,17 +189,16 @@ export default function AdminDashboard() {
   if (!isAdmin) return null;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#221C12] font-['Inter',sans-serif]">
+    <div className="min-h-screen bg-[#F5EFE3] dark:bg-[#221C12] font-['Inter',sans-serif]">
       {/* Sidebar */}
       <div className="flex">
         <aside className="hidden lg:flex flex-col w-64 min-h-screen bg-[#2A2118] shrink-0">
           {/* Logo */}
           <div className="px-6 py-5 border-b border-white/10">
             <Link href="/Home" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-gray-900 dark:text-white font-black text-sm">T</div>
-              <span className="text-gray-900 dark:text-white font-black">TECH<span className="text-emerald-400">FLOW</span></span>
+              <span className="font-['Space_Grotesk'] font-bold tracking-[-0.05em] text-[#F5EFE3] text-xl">kairo<span className="text-[#C2571B]">.</span></span>
             </Link>
-            <div className="flex items-center gap-1 mt-3 px-2 py-1 bg-emerald-500/10 rounded-lg w-fit">
+            <div className="flex items-center gap-1 mt-3 px-2 py-1 bg-emerald-500/10 rounded-none w-fit">
               <BadgeCheck size={12} className="text-emerald-400" />
               <span className="text-emerald-400 text-xs font-bold">Admin Panel</span>
             </div>
@@ -204,10 +214,10 @@ export default function AdminDashboard() {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-none text-sm font-semibold transition-all ${
                   activeTab === item.id
-                    ? "bg-emerald-500 text-gray-900 dark:text-white"
-                    : "text-slate-400 hover:text-gray-900 dark:text-white hover:bg-white dark:bg-[#1B1710]/5"
+                    ? "bg-emerald-500 text-[#F5EFE3]"
+                    : "text-slate-400 hover:text-[#F5EFE3] hover:bg-white dark:bg-[#1B1710]/5"
                 }`}
               >
                 {item.icon} {item.label}
@@ -218,15 +228,15 @@ export default function AdminDashboard() {
           {/* Bottom */}
           <div className="px-4 py-5 border-t border-white/10">
             <div className="flex items-center gap-3 px-3 py-2">
-              <div className="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-gray-900 dark:text-white text-xs font-black">
+              <div className="w-8 h-8 bg-emerald-500 rounded-none flex items-center justify-center text-[#F5EFE3] text-xs font-black">
                 {(user?.email?.[0] || "A").toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-gray-900 dark:text-white text-xs font-semibold truncate">{user?.email}</p>
+                <p className="text-[#F5EFE3] text-xs font-semibold truncate">{user?.email}</p>
                 <p className="text-slate-500 text-[10px]">Administrator</p>
               </div>
             </div>
-            <Link href="/Home" className="flex items-center gap-2 mt-2 px-3 py-2 text-slate-400 hover:text-gray-900 dark:text-white text-xs font-medium transition-colors">
+            <Link href="/Home" className="flex items-center gap-2 mt-2 px-3 py-2 text-slate-400 hover:text-[#F5EFE3] text-xs font-medium transition-colors">
               <ArrowLeft size={14} /> Back to Store
             </Link>
           </div>
@@ -237,12 +247,11 @@ export default function AdminDashboard() {
           {/* Mobile Header */}
           <div className="lg:hidden bg-[#2A2118] px-4 py-3 flex items-center justify-between">
             <Link href="/Home" className="flex items-center gap-2">
-              <div className="w-7 h-7 bg-emerald-500 rounded-md flex items-center justify-center text-gray-900 dark:text-white font-black text-xs">T</div>
-              <span className="text-gray-900 dark:text-white font-black text-sm">TECH<span className="text-emerald-400">FLOW</span></span>
+              <span className="font-['Space_Grotesk'] font-bold tracking-[-0.05em] text-[#F5EFE3] text-base">kairo<span className="text-[#C2571B]">.</span></span>
             </Link>
             <div className="flex gap-2">
               {["overview", "products", "orders"].map((t) => (
-                <button key={t} onClick={() => setActiveTab(t)} className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize ${activeTab === t ? "bg-emerald-500 text-gray-900 dark:text-white" : "text-slate-400"}`}>
+                <button key={t} onClick={() => setActiveTab(t)} className={`px-3 py-1 rounded-none text-xs font-semibold capitalize ${activeTab === t ? "bg-emerald-500 text-[#F5EFE3]" : "text-slate-400"}`}>
                   {t}
                 </button>
               ))}
@@ -261,7 +270,7 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     onClick={() => { fetchProducts(); fetchOrders(); }}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors shadow-md shadow-emerald-500/20"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-[#F5EFE3] font-bold rounded-none hover:bg-emerald-600 transition-colors shadow-md shadow-emerald-500/20"
                   >
                     {loadingProducts || loadingOrders ? <Loader2 size={18} className="animate-spin" /> : "Refresh All"}
                   </button>
@@ -279,7 +288,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Recent Orders */}
-                <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm">
+                <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm">
                   <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/5">
                     <h2 className="font-bold text-gray-900 dark:text-white">Recent Orders</h2>
                     <button onClick={() => setActiveTab("orders")} className="text-sm text-emerald-400 font-semibold hover:underline">View All</button>
@@ -303,7 +312,7 @@ export default function AdminDashboard() {
                             <td className="px-6 py-4 text-sm font-extrabold text-emerald-400">${o.total?.toFixed(2)}</td>
                             <td className="px-6 py-4 text-xs text-gray-500 dark:text-[#8A7B60]">{new Date(o.created_at).toLocaleDateString()}</td>
                             <td className="px-6 py-4">
-                              <span className={`px-2 py-1 rounded-full text-xs font-bold capitalize ${STATUS_COLORS[o.status] || "bg-gray-100 text-gray-600 dark:text-[#AABDD1]"}`}>
+                              <span className={`px-2 py-1 rounded-none text-xs font-bold capitalize ${STATUS_COLORS[o.status] || "bg-gray-100 text-gray-600 dark:text-[#AABDD1]"}`}>
                                 {o.status}
                               </span>
                             </td>
@@ -329,7 +338,7 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     onClick={() => { setEditingProduct(null); setForm(emptyForm); setFormError(""); setShowAddModal(true); }}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors shadow-md shadow-emerald-500/20"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-[#F5EFE3] font-bold rounded-none hover:bg-emerald-600 transition-colors shadow-md shadow-emerald-500/20"
                   >
                     <Plus size={18} /> Add Product
                   </button>
@@ -341,12 +350,12 @@ export default function AdminDashboard() {
                   <input
                     type="text" placeholder="Search by name or category..."
                     value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full max-w-sm pl-10 pr-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                    className="w-full max-w-sm pl-10 pr-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-none text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
                   />
                 </div>
 
                 {/* Products Table */}
-                <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
+                <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
@@ -366,9 +375,9 @@ export default function AdminDashboard() {
                           <tr key={p.id} className="hover:bg-white dark:bg-[#221C12] transition-colors">
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center shrink-0">
+                                <div className="w-10 h-10 bg-gray-100 rounded-none flex items-center justify-center shrink-0">
                                   {(p.image_url || p.image) && (
-                                    <img src={p.image_url || p.image} alt={p.name} className="w-full h-full object-contain mix-blend-darken rounded-lg" />
+                                    <img src={p.image_url || p.image} alt={p.name} className="w-full h-full object-contain mix-blend-darken rounded-none" />
                                   )}
                                 </div>
                                 <div>
@@ -378,23 +387,23 @@ export default function AdminDashboard() {
                               </div>
                             </td>
                             <td className="px-6 py-4">
-                              <span className="px-2 py-1 bg-gray-100 text-gray-600 dark:text-[#AABDD1] text-xs rounded-lg font-medium capitalize">
+                              <span className="px-2 py-1 bg-gray-100 text-gray-600 dark:text-[#AABDD1] text-xs rounded-none font-medium capitalize">
                                 {p.category || "—"}
                               </span>
                             </td>
                             <td className="px-6 py-4 font-extrabold text-emerald-400 text-sm">${p.price}</td>
                             <td className="px-6 py-4">
                               <div className="flex items-center gap-2">
-                                <Link href={`/product/${p.id}`} className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-colors">
+                                <Link href={`/product/${p.id}`} className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-blue-500 hover:bg-blue-50 rounded-none transition-colors">
                                   <Eye size={16} />
                                 </Link>
-                                <button onClick={() => openEdit(p)} className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-emerald-400 hover:bg-emerald-500/10 rounded-lg transition-colors">
+                                <button onClick={() => openEdit(p)} className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-emerald-400 hover:bg-emerald-500/10 rounded-none transition-colors">
                                   <Edit3 size={16} />
                                 </button>
                                 <button
                                   onClick={() => handleDelete(p.id)}
                                   disabled={deletingId === p.id}
-                                  className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-red-500 hover:bg-red-500/100/10 rounded-lg transition-colors disabled:opacity-40"
+                                  className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-red-500 hover:bg-red-500/100/10 rounded-none transition-colors disabled:opacity-40"
                                 >
                                   {deletingId === p.id ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
                                 </button>
@@ -422,13 +431,13 @@ export default function AdminDashboard() {
                   </div>
                   <button
                     onClick={fetchOrders}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors shadow-md shadow-emerald-500/20"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-[#F5EFE3] font-bold rounded-none hover:bg-emerald-600 transition-colors shadow-md shadow-emerald-500/20"
                   >
                     {loadingOrders ? <Loader2 size={18} className="animate-spin" /> : "Refresh"}
                   </button>
                 </div>
 
-                <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
+                <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
@@ -460,7 +469,7 @@ export default function AdminDashboard() {
                             <td className="px-6 py-4 font-extrabold text-emerald-400 text-sm">${o.total?.toFixed(2)}</td>
                             <td className="px-6 py-4 text-xs text-gray-500 dark:text-[#8A7B60]">{new Date(o.created_at).toLocaleDateString()}</td>
                             <td className="px-6 py-4">
-                              <span className={`px-2 py-1 rounded-full text-xs font-bold capitalize ${STATUS_COLORS[o.status] || "bg-gray-100 text-gray-600 dark:text-[#AABDD1]"}`}>
+                              <span className={`px-2 py-1 rounded-none text-xs font-bold capitalize ${STATUS_COLORS[o.status] || "bg-gray-100 text-gray-600 dark:text-[#AABDD1]"}`}>
                                 {o.status}
                               </span>
                             </td>
@@ -501,17 +510,17 @@ export default function AdminDashboard() {
       {/* Add/Edit Product Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1B1710] rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+          <div className="bg-white dark:bg-[#1B1710] rounded-none shadow-2xl w-full max-w-lg overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/5">
               <h2 className="font-bold text-gray-900 dark:text-white text-lg">{editingProduct ? "Edit Product" : "Add New Product"}</h2>
-              <button onClick={() => { setShowAddModal(false); setEditingProduct(null); }} className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-gray-700 dark:text-[#EDE5D3] hover:bg-gray-100 rounded-lg transition-colors">
+              <button onClick={() => { setShowAddModal(false); setEditingProduct(null); }} className="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-[#8A7B60] hover:text-gray-700 dark:text-[#EDE5D3] hover:bg-gray-100 rounded-none transition-colors">
                 <X size={18} />
               </button>
             </div>
 
             <div className="p-6 space-y-4">
               {formError && (
-                <div className="flex items-center gap-2 text-red-600 bg-red-500/10 border border-red-200 rounded-xl px-4 py-3 text-sm font-semibold">
+                <div className="flex items-center gap-2 text-red-600 bg-red-500/10 border border-red-200 rounded-none px-4 py-3 text-sm font-semibold">
                   <AlertTriangle size={15} /> {formError}
                 </div>
               )}
@@ -527,7 +536,7 @@ export default function AdminDashboard() {
                   <input
                     type={type || "text"} placeholder={placeholder} value={form[key]}
                     onChange={(e) => setForm(p => ({ ...p, [key]: e.target.value }))}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-none text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
                   />
                 </div>
               ))}
@@ -537,16 +546,16 @@ export default function AdminDashboard() {
                   rows={3} placeholder="Product description..."
                   value={form.description}
                   onChange={(e) => setForm(p => ({ ...p, description: e.target.value }))}
-                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all resize-none"
+                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-white/10 rounded-none text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all resize-none"
                 />
               </div>
             </div>
 
             <div className="flex gap-3 px-6 py-4 border-t border-gray-200 dark:border-white/5">
-              <button onClick={() => { setShowAddModal(false); setEditingProduct(null); }} className="flex-1 py-2.5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-[#AABDD1] font-semibold rounded-xl hover:bg-white dark:bg-[#221C12] transition-colors text-sm">
+              <button onClick={() => { setShowAddModal(false); setEditingProduct(null); }} className="flex-1 py-2.5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-[#AABDD1] font-semibold rounded-none hover:bg-white dark:bg-[#221C12] transition-colors text-sm">
                 Cancel
               </button>
-              <button onClick={handleSaveProduct} disabled={savingProduct} className="flex-1 py-2.5 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+              <button onClick={handleSaveProduct} disabled={savingProduct} className="flex-1 py-2.5 bg-emerald-500 text-[#F5EFE3] font-bold rounded-none hover:bg-emerald-600 transition-colors text-sm flex items-center justify-center gap-2 disabled:opacity-50">
                 {savingProduct ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                 {editingProduct ? "Update Product" : "Add Product"}
               </button>
@@ -566,8 +575,8 @@ function AdminStatCard({ label, value, icon, color, sub }) {
     purple: "bg-purple-50 text-purple-500",
   };
   return (
-    <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-5">
-      <div className={`w-10 h-10 ${colors[color]} rounded-xl flex items-center justify-center mb-3`}>{icon}</div>
+    <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm p-5">
+      <div className={`w-10 h-10 ${colors[color]} rounded-none flex items-center justify-center mb-3`}>{icon}</div>
       <div className="text-2xl font-black text-gray-900 dark:text-white mb-0.5">{value}</div>
       <div className="text-sm font-semibold text-gray-700 dark:text-[#EDE5D3]">{label}</div>
       <div className="text-xs text-gray-500 dark:text-[#8A7B60] mt-0.5">{sub}</div>

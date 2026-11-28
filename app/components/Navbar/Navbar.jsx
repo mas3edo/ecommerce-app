@@ -153,7 +153,7 @@ export default function Navbar() {
                 {count > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 bg-[#C2571B] text-[#FFFDF7] text-[10px] font-bold rounded-full flex items-center justify-center">{count}</span>}
             </span>
         );
-        return href ? <Link href={href}>{inner}</Link> : <button onClick={onClick} style={{borderRadius:0}}>{inner}</button>;
+        return href ? <Link href={href} aria-label={label}>{inner}</Link> : <button onClick={onClick} aria-label={label} style={{borderRadius:0}}>{inner}</button>;
     };
     return (
         <header className="sticky top-0 z-[100] bg-[#F5EFE3]/95 dark:bg-[#14100A]/95 backdrop-blur-md font-['Inter',sans-serif]">

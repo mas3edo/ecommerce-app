@@ -77,7 +77,7 @@ export default function FilterSidebar({
                 <div className="mt-10">
                     <button 
                         onClick={onClose}
-                        className="w-full py-4 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-none shadow-xl hover:bg-slate-800 transition-all uppercase tracking-widest"
+                        className="w-full py-4 bg-[#2A2118] text-[#F5EFE3] font-bold rounded-none shadow-xl hover:bg-[#C2571B] transition-all uppercase tracking-widest"
                     >
                         Show Results
                     </button>

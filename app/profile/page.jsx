@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/data";
+import { supabase, isBackendConfigured } from "../lib/data";
 import { useStore } from "../store/store";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -56,6 +56,12 @@ export default function ProfilePage() {
   useEffect(() => {
     setMounted(true);
     const init = async () => {
+      if (!isBackendConfigured()) {
+        // Demo mode: no accounts, show a guest profile with local orders
+        setUser({ id: "guest", email: "guest@kairo.demo", user_metadata: { full_name: "Guest" } });
+        setLoadingOrders(false);
+        return;
+      }
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { router.push("/"); return; }
       setUser(user);
@@ -90,6 +96,7 @@ export default function ProfilePage() {
 
   const handleSave = async () => {
     if (!user) return;
+    if (!isBackendConfigured()) { setProfile({ ...editForm }); setEditing(false); setSaved(true); setTimeout(() => setSaved(false), 3000); return; }
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
@@ -120,59 +127,44 @@ export default function ProfilePage() {
 
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#221C12] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#F5EFE3] dark:bg-[#221C12] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-none animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#221C12] font-['Inter',sans-serif]">
+    <div className="min-h-screen bg-[#F5EFE3] dark:bg-[#221C12] font-['Inter',sans-serif]">
 
-      {/* Top Navigation */}
-      <div className="bg-white dark:bg-[#1B1710] border-b border-gray-200 dark:border-white/10 sticky top-0 z-50 shadow-sm">
-        <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/Home" className="flex items-center gap-2 text-gray-500 dark:text-[#8A7B60] hover:text-emerald-400 font-medium text-sm transition-colors">
-            <ArrowLeft size={16} /> Back to Shop
-          </Link>
-          <Link href="/Home" className="flex items-center gap-1.5">
-            <div className="w-7 h-7 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-md flex items-center justify-center text-gray-900 dark:text-white text-xs font-black">T</div>
-            <span className="font-black text-gray-900 dark:text-white text-sm">TECH<span className="text-emerald-400">FLOW</span></span>
-          </Link>
-          <button onClick={handleLogout} className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-[#8A7B60] hover:text-red-500 font-semibold transition-colors">
-            <LogOut size={16} /> Logout
-          </button>
-        </div>
-      </div>
 
       {/* Profile Hero Banner */}
       <div className="bg-gradient-to-br from-[#2A2118] via-[#1e293b] to-[#2A2118] relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-1/4 w-64 h-64 bg-emerald-500 rounded-full filter blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-blue-500 rounded-full filter blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-64 h-64 bg-emerald-500 rounded-none filter blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-blue-500 rounded-none filter blur-3xl" />
         </div>
         <div className="max-w-6xl mx-auto px-6 py-12 relative z-10">
           <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6">
             {/* Avatar */}
             <div className="relative">
-              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-gray-900 dark:text-white text-3xl font-black shadow-2xl border-4 border-white/20">
+              <div className="w-24 h-24 rounded-none bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-gray-900 dark:text-white text-3xl font-black shadow-2xl border-4 border-white/20">
                 {initials}
               </div>
-              <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-green-400 rounded-full border-2 border-[#2A2118] flex items-center justify-center">
-                <div className="w-2 h-2 bg-white dark:bg-[#1B1710] rounded-full" />
+              <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-green-400 rounded-none border-2 border-[#2A2118] flex items-center justify-center">
+                <div className="w-2 h-2 bg-white dark:bg-[#1B1710] rounded-none" />
               </div>
             </div>
             <div className="text-center sm:text-left pb-1">
               <div className="flex items-center gap-2 justify-center sm:justify-start mb-1">
-                <h1 className="text-2xl font-black text-gray-900 dark:text-white">{displayName}</h1>
+                <h1 className="text-2xl font-black text-[#F5EFE3]">{displayName}</h1>
                 {user?.user_metadata?.role === 'admin' && (
-                  <span className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/20 border border-emerald-400/30 rounded-full text-emerald-300 text-xs font-bold">
+                  <span className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/20 border border-emerald-400/30 rounded-none text-emerald-300 text-xs font-bold">
                     <BadgeCheck size={12} /> Admin
                   </span>
                 )}
               </div>
               <p className="text-slate-400 text-sm">{user?.email}</p>
-              <p className="text-slate-500 text-xs mt-1">Member since {new Date(user?.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</p>
+              <p className="text-slate-500 text-xs mt-1">{user?.created_at ? `Member since ${new Date(user.created_at).toLocaleDateString("en-US", { month: "long", year: "numeric" })}` : "Guest session (demo)"}</p>
             </div>
 
             {/* Quick Stats */}
@@ -183,7 +175,7 @@ export default function ProfilePage() {
                 { label: "Total Spent", value: `$${totalSpent.toFixed(0)}` },
               ].map((s) => (
                 <div key={s.label} className="text-center">
-                  <div className="text-2xl font-black text-gray-900 dark:text-white">{s.value}</div>
+                  <div className="text-2xl font-black text-[#F5EFE3]">{s.value}</div>
                   <div className="text-xs text-slate-400 font-medium">{s.label}</div>
                 </div>
               ))}
@@ -224,7 +216,7 @@ export default function ProfilePage() {
             <StatCard icon={<ShoppingCart size={22} />} label="Cart Items" value={cart.reduce((a, i) => a + (i.quantity || 1), 0)} color="orange" sub="Ready to checkout" />
 
             {/* Recent Orders */}
-            <div className="md:col-span-2 bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6">
+            <div className="md:col-span-2 bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm p-6">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="font-bold text-gray-900 dark:text-white text-lg">Recent Orders</h2>
                 <button onClick={() => setActiveTab(1)} className="text-sm text-emerald-400 font-semibold flex items-center gap-1 hover:gap-2 transition-all">
@@ -249,7 +241,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Wishlist Preview */}
-            <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6">
+            <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm p-6">
               <div className="flex items-center justify-between mb-5">
                 <h2 className="font-bold text-gray-900 dark:text-white text-lg">Wishlist</h2>
                 <Link href="/favorite" className="text-sm text-emerald-400 font-semibold flex items-center gap-1 hover:gap-2 transition-all">
@@ -264,8 +256,8 @@ export default function ProfilePage() {
               ) : (
                 <div className="space-y-3">
                   {favorites.slice(0, 4).map((p) => (
-                    <Link key={p.id} href={`/product/${p.id}`} className="flex items-center gap-3 group hover:bg-white dark:bg-[#221C12] rounded-xl p-2 -mx-2 transition-colors">
-                      <div className="w-10 h-10 bg-white dark:bg-[#221C12] rounded-lg flex items-center justify-center shrink-0">
+                    <Link key={p.id} href={`/product/${p.id}`} className="flex items-center gap-3 group hover:bg-white dark:bg-[#221C12] rounded-none p-2 -mx-2 transition-colors">
+                      <div className="w-10 h-10 bg-white dark:bg-[#221C12] rounded-none flex items-center justify-center shrink-0">
                         <img src={p.image || p.image_url} alt={p.title || p.name} className="w-full h-full object-contain mix-blend-darken" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -287,7 +279,7 @@ export default function ProfilePage() {
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Orders</h2>
               <button
                 onClick={() => fetchOrders(user.id)}
-                className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-gray-900 dark:text-white font-semibold rounded-lg hover:bg-emerald-600 transition-colors text-sm"
+                className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-[#F5EFE3] font-semibold rounded-none hover:bg-emerald-600 transition-colors text-sm"
               >
                 {loadingOrders ? <Loader2 size={16} className="animate-spin" /> : "Refresh"}
               </button>
@@ -297,18 +289,18 @@ export default function ProfilePage() {
             {loadingOrders ? (
               <div className="flex justify-center py-20"><Loader2 size={32} className="animate-spin text-emerald-400" /></div>
             ) : mergedOrders.length === 0 ? (
-              <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-16 text-center">
+              <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm p-16 text-center">
                 <Package size={48} className="text-gray-200 mx-auto mb-4" />
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No orders yet</h3>
                 <p className="text-gray-500 dark:text-[#8A7B60] mb-6">When you place an order, it will appear here.</p>
-                <Link href="/Home" className="px-8 py-3 bg-emerald-500 text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-600 transition-colors inline-flex items-center gap-2">
+                <Link href="/Home" className="px-8 py-3 bg-emerald-500 text-[#F5EFE3] font-bold rounded-none hover:bg-emerald-600 transition-colors inline-flex items-center gap-2">
                   <ShoppingCart size={18} /> Start Shopping
                 </Link>
               </div>
             ) : (
               <div className="space-y-4">
                 {mergedOrders.map((order) => (
-                  <div key={order.id} className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
+                  <div key={order.id} className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm overflow-hidden">
                     {/* Order Header */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 bg-white dark:bg-[#221C12] border-b border-gray-200 dark:border-white/5">
                       <div className="flex flex-wrap gap-4">
@@ -335,7 +327,7 @@ export default function ProfilePage() {
                       <div className="space-y-3">
                         {(order.items || []).map((item, idx) => (
                           <div key={idx} className="flex items-center gap-4">
-                            <div className="w-12 h-12 bg-white dark:bg-[#221C12] rounded-xl flex items-center justify-center shrink-0">
+                            <div className="w-12 h-12 bg-white dark:bg-[#221C12] rounded-none flex items-center justify-center shrink-0">
                               {item.image && <img src={item.image} alt={item.title} className="w-full h-full object-contain mix-blend-darken" />}
                             </div>
                             <div className="flex-1 min-w-0">
@@ -368,15 +360,15 @@ export default function ProfilePage() {
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Account Settings</h2>
               {!editing ? (
-                <button onClick={handleEdit} className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-white/10 rounded-xl text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] hover:bg-white dark:bg-[#221C12] transition-colors">
+                <button onClick={handleEdit} className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-white/10 rounded-none text-sm font-semibold text-gray-700 dark:text-[#EDE5D3] hover:bg-white dark:bg-[#221C12] transition-colors">
                   <Edit3 size={15} /> Edit Profile
                 </button>
               ) : (
                 <div className="flex gap-2">
-                  <button onClick={() => setEditing(false)} className="flex items-center gap-1.5 px-4 py-2 border border-gray-200 dark:border-white/10 rounded-xl text-sm font-semibold text-gray-500 dark:text-[#8A7B60] hover:bg-white dark:bg-[#221C12] transition-colors">
+                  <button onClick={() => setEditing(false)} className="flex items-center gap-1.5 px-4 py-2 border border-gray-200 dark:border-white/10 rounded-none text-sm font-semibold text-gray-500 dark:text-[#8A7B60] hover:bg-white dark:bg-[#221C12] transition-colors">
                     <X size={15} /> Cancel
                   </button>
-                  <button onClick={handleSave} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 text-gray-900 dark:text-white rounded-xl text-sm font-semibold hover:bg-emerald-600 transition-colors disabled:opacity-50">
+                  <button onClick={handleSave} disabled={saving} className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 text-[#F5EFE3] rounded-none text-sm font-semibold hover:bg-emerald-600 transition-colors disabled:opacity-50">
                     {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
                     Save
                   </button>
@@ -385,12 +377,12 @@ export default function ProfilePage() {
             </div>
 
             {saved && (
-              <div className="flex items-center gap-2 text-green-600 bg-green-50 border border-green-200 rounded-xl px-4 py-3 mb-5 text-sm font-semibold">
+              <div className="flex items-center gap-2 text-green-600 bg-green-50 border border-green-200 rounded-none px-4 py-3 mb-5 text-sm font-semibold">
                 <CheckCircle size={16} /> Profile updated successfully!
               </div>
             )}
 
-            <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6 space-y-5">
+            <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm p-6 space-y-5">
               <ProfileField
                 icon={<User size={16} />} label="Full Name"
                 name="full_name" value={editing ? editForm.full_name : profile.full_name}
@@ -422,10 +414,10 @@ export default function ProfilePage() {
             </div>
 
             {/* Danger Zone */}
-            <div className="mt-8 p-5 bg-red-500/10 border border-red-100 rounded-2xl">
+            <div className="mt-8 p-5 bg-red-500/10 border border-red-100 rounded-none">
               <h3 className="font-bold text-red-700 mb-1">Danger Zone</h3>
               <p className="text-sm text-red-500 mb-4">These actions are irreversible. Please be careful.</p>
-              <button onClick={handleLogout} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1B1710] text-red-500 border border-red-200 rounded-xl text-sm font-semibold hover:bg-red-500/100/100 hover:text-gray-900 dark:text-white transition-colors">
+              <button onClick={handleLogout} className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1B1710] text-red-500 border border-red-200 rounded-none text-sm font-semibold hover:bg-red-500/100/100 hover:text-gray-900 dark:text-white transition-colors">
                 <LogOut size={15} /> Sign Out of Account
               </button>
             </div>
@@ -445,8 +437,8 @@ function StatCard({ icon, label, value, color, sub }) {
     green: "bg-green-50 text-green-500",
   };
   return (
-    <div className="bg-white dark:bg-[#1B1710] rounded-2xl border border-gray-200 dark:border-white/5 shadow-sm p-6">
-      <div className={`w-12 h-12 ${colors[color]} rounded-xl flex items-center justify-center mb-4`}>
+    <div className="bg-white dark:bg-[#1B1710] rounded-none border border-gray-200 dark:border-white/5 shadow-sm p-6">
+      <div className={`w-12 h-12 ${colors[color]} rounded-none flex items-center justify-center mb-4`}>
         {icon}
       </div>
       <div className="text-3xl font-black text-gray-900 dark:text-white mb-1">{value}</div>
@@ -459,7 +451,7 @@ function StatCard({ icon, label, value, color, sub }) {
 function StatusBadge({ status }) {
   const cfg = STATUS_CONFIG[status] || STATUS_CONFIG.confirmed;
   return (
-    <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border ${cfg.color}`}>
+    <span className={`inline-flex items-center gap-1 px-3 py-1 rounded-none text-xs font-bold border ${cfg.color}`}>
       {cfg.icon} {cfg.label}
     </span>
   );
@@ -468,10 +460,10 @@ function StatusBadge({ status }) {
 function OrderRow({ order }) {
   const firstItem = order.items?.[0];
   return (
-    <div className="flex items-center gap-4 p-3 hover:bg-white dark:bg-[#221C12] rounded-xl transition-colors">
-      <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center shrink-0 text-gray-500 dark:text-[#8A7B60]">
+    <div className="flex items-center gap-4 p-3 hover:bg-white dark:bg-[#221C12] rounded-none transition-colors">
+      <div className="w-10 h-10 bg-gray-100 rounded-none flex items-center justify-center shrink-0 text-gray-500 dark:text-[#8A7B60]">
         {firstItem?.image ? (
-          <img src={firstItem.image} alt={firstItem.title} className="w-full h-full object-contain mix-blend-darken rounded-lg" />
+          <img src={firstItem.image} alt={firstItem.title} className="w-full h-full object-contain mix-blend-darken rounded-none" />
         ) : (
           <Package size={16} />
         )}
@@ -499,10 +491,10 @@ function ProfileField({ icon, label, name, value, editing, placeholder, onChange
         {editing && onChange ? (
           <input
             type="text" name={name} value={value || ""} onChange={onChange} placeholder={placeholder}
-            className="w-full pl-9 pr-4 py-3 border border-emerald-300 rounded-xl text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all text-sm bg-emerald-50/30"
+            className="w-full pl-9 pr-4 py-3 border border-emerald-300 rounded-none text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none transition-all text-sm bg-emerald-50/30"
           />
         ) : (
-          <div className="w-full pl-9 pr-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/5 rounded-xl text-sm text-gray-700 dark:text-[#EDE5D3] font-medium">
+          <div className="w-full pl-9 pr-4 py-3 bg-white dark:bg-[#221C12] border border-gray-200 dark:border-white/5 rounded-none text-sm text-gray-700 dark:text-[#EDE5D3] font-medium">
             {value || <span className="text-gray-300 italic">{placeholder || "Not set"}</span>}
           </div>
         )}

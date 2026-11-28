@@ -33,6 +33,15 @@ export default async function CategoryPage({ params }) {
         reviews: p.reviews || p.review_count || Math.floor(Math.random() * 500)
     }));
 
+    if (!currentCategory) {
+        return (
+            <main className="min-h-[60vh] flex flex-col items-center justify-center text-center px-5 text-[var(--kc-ink)]">
+                <p className="k-eyebrow mb-3">404</p>
+                <h1 className="font-['Space_Grotesk'] text-5xl font-bold tracking-[-0.045em] mb-6">Nothing here.</h1>
+                <a href="/Home" className="k-btn">Back to the shop</a>
+            </main>
+        );
+    }
     const displayCategory = currentCategory?.name || currentCategory?.title || category.charAt(0).toUpperCase() + category.slice(1);
 
     return <CategoryContent initialProducts={data} displayCategory={displayCategory} />;

@@ -69,15 +69,15 @@ export default function SetupAdminPage() {
                 {/* Icon */}
                 <div className="mb-6">
                     {status === "loading" || status === "checking" ? (
-                        <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto">
+                        <div className="w-20 h-20 bg-emerald-50 rounded-none flex items-center justify-center mx-auto">
                             <Loader2 size={36} className="text-emerald-400 animate-spin" />
                         </div>
                     ) : status === "success" ? (
-                        <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto">
+                        <div className="w-20 h-20 bg-green-50 rounded-none flex items-center justify-center mx-auto">
                             <CheckCircle size={36} className="text-green-500" />
                         </div>
                     ) : (
-                        <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto">
+                        <div className="w-20 h-20 bg-red-500/10 rounded-none flex items-center justify-center mx-auto">
                             <XCircle size={36} className="text-red-500" />
                         </div>
                     )}
@@ -95,7 +95,7 @@ export default function SetupAdminPage() {
                 </p>
 
                 {user && (
-                    <div className="bg-white dark:bg-[#221C12] rounded-xl px-4 py-3 text-left mb-6">
+                    <div className="bg-white dark:bg-[#221C12] rounded-none px-4 py-3 text-left mb-6">
                         <p className="text-xs text-gray-500 dark:text-[#8A7B60] font-semibold mb-1">Logged in as:</p>
                         <p className="text-sm font-bold text-gray-900 dark:text-white truncate">{user.email}</p>
                         <p className="text-xs text-gray-500 dark:text-[#8A7B60] font-mono truncate">{user.id}</p>
@@ -103,7 +103,7 @@ export default function SetupAdminPage() {
                 )}
 
                 {status === "success" && (
-                    <div className="flex items-center justify-center gap-2 text-sm text-green-600 font-semibold bg-green-50 rounded-xl p-3">
+                    <div className="flex items-center justify-center gap-2 text-sm text-green-600 font-semibold bg-green-50 rounded-none p-3">
                         <Loader2 size={14} className="animate-spin" />
                         Redirecting to Admin Dashboard...
                     </div>
@@ -112,7 +112,7 @@ export default function SetupAdminPage() {
                 {(status === "error" || status === "wrong_user") && (
                     <button
                         onClick={() => router.push("/Home")}
-                        className="w-full py-3 bg-[#2A2118] text-gray-900 dark:text-white font-bold rounded-xl hover:bg-emerald-500/100 transition-colors"
+                        className="w-full py-3 bg-[#2A2118] text-[#F5EFE3] font-bold rounded-none hover:bg-emerald-500/100 transition-colors"
                     >
                         Back to Home
                     </button>
