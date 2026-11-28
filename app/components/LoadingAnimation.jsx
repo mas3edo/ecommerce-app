@@ -1,33 +1,13 @@
-import { Zap } from "lucide-react";
-
 export default function LoadingAnimation() {
     return (
-        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white dark:bg-[#1B1710]/70 backdrop-blur-xl transition-all duration-500">
-            {/* Animated Logo Container */}
-            <div className="relative mb-8">
-                <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-2xl animate-pulse"></div>
-                <div className="relative bg-white dark:bg-[#1B1710] p-6 rounded-[2.5rem] shadow-2xl border border-emerald-50/50">
-                    <Zap size={48} className="text-[#C2571B] animate-bounce" fill="currentColor" />
-                </div>
+        <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#F5EFE3] dark:bg-[#14100A]">
+            <span className="font-['Space_Grotesk'] text-5xl font-bold tracking-[-0.06em] text-[#1B1710] dark:text-[#F5EFE3] leading-none">
+                kairo<span className="text-[#C2571B]">.</span>
+            </span>
+            <div className="mt-8 w-40 h-[2px] bg-[#1B1710]/15 dark:bg-[#F5EFE3]/15 relative overflow-hidden">
+                <div className="absolute top-0 left-0 h-full w-16 bg-[#C2571B] animate-progress-loading"></div>
             </div>
-
-            {/* Brand & Progress Name */}
-            <div className="text-center">
-                <div className="flex items-center justify-center gap-2 mb-4">
-                    <span className="text-2xl font-black text-[#2A2118] tracking-tighter uppercase italic">
-                        Tech<span className="text-emerald-400">Flow</span>
-                    </span>
-                </div>
-                
-                {/* Modern Progress Line */}
-                <div className="w-48 h-1.5 bg-slate-100 rounded-full overflow-hidden relative border border-slate-200/50">
-                    <div className="absolute top-0 left-0 h-full w-24 bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full animate-progress-loading"></div>
-                </div>
-                <p className="mt-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] animate-pulse">
-                    Synchronizing Experience
-                </p>
-            </div>
-
+            <p className="mt-4 text-[10px] font-semibold text-[#8A7B60] uppercase tracking-[0.2em]">Loading</p>
         </div>
     );
 }

@@ -18,16 +18,16 @@ export default async function Home() {
         <main className="text-[var(--kc-ink)]">
             {/* HERO: split editorial */}
             <section className="max-w-7xl mx-auto px-5 pt-10 pb-14 grid lg:grid-cols-12 gap-8 items-stretch">
-                <div className="lg:col-span-7 flex flex-col justify-between k-reveal">
+                <div className="lg:col-span-7 min-w-0 flex flex-col justify-between k-reveal">
                     <div>
                         <p className="k-eyebrow mb-6">Issue 01 / Autumn catalog</p>
-                        <h1 className="font-['Space_Grotesk'] font-bold leading-[0.9] tracking-[-0.045em]" style={{ fontSize: "clamp(3.4rem, 9vw, 8rem)" }}>
+                        <h1 className="font-['Space_Grotesk'] font-bold leading-[0.9] tracking-[-0.045em]" style={{ fontSize: "clamp(2.9rem, 9vw, 8rem)" }}>
                             Tech that<br />earns its<br /><span className="text-[#C2571B] italic font-medium">keep.</span>
                         </h1>
                     </div>
                     <div className="mt-10 flex flex-col sm:flex-row sm:items-end gap-8 justify-between">
                         <p className="max-w-sm text-[#463D2E] dark:text-[#DACFB6] leading-relaxed">Laptops, audio and accessories picked for people who actually use them. No filler, no hype. Just gear that holds up.</p>
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
                             <Link href="/Home/laptops" className="k-btn">Shop laptops <ArrowUpRight size={16} /></Link>
                             <Link href="/Home/deals" className="k-btn k-btn-ghost">Deals</Link>
                         </div>
