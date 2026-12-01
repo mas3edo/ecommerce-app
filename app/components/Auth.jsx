@@ -49,7 +49,7 @@ export default function AuthComponent() {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
       if (error) { offline(error.message) ? noBackend() : setMessage({ type: "error", text: error.message }); }
       else if (data?.user?.identities?.length === 0) setMessage({ type: "error", text: "This email is already registered. Please log in." });
-      else setMessage({ type: "success", text: "Account created. Check your email, then log in." });
+      else { setMessage({ type: "success", text: "Account created. You are signed in." }); router.push("/Home"); }
     } catch { setMessage({ type: "error", text: "Could not reach the server. Try again." }); }
     setLoading(false);
   };
